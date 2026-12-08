@@ -542,8 +542,10 @@ function floatOne(o, deep = 0) {
       const gx = (floorLift(x + 0.6, z, y) - floorLift(x - 0.6, z, y)) / 1.2, gz = (floorLift(x, z + 0.6, y) - floorLift(x, z - 0.6, y)) / 1.2, g2 = gx * gx + gz * gz;
       if (g2 > 1e-5) {
         const k = g2 > 0.16 ? 0.4 / Math.sqrt(g2) : 1;      // never more than about twenty degrees
-        if (!o.userData.fq) o.userData.fq = new THREE.Quaternion();
-        o.userData.fq.copy(o.quaternion); o.userData.ft = true;
+        // keep the angles exactly as the game set them: putting a quaternion back rewrites all three, and anything that
+        // then turns by setting rotation.y alone (flippers, spinners) ends up upside down
+        if (!o.userData.fq) o.userData.fq = new THREE.Euler();
+        o.userData.fq.copy(o.rotation); o.userData.ft = true;
         _fq.setFromUnitVectors(UP, _fn.set(-gx * k, 1, -gz * k).normalize()); o.quaternion.premultiply(_fq);
       }
     }
@@ -558,7 +560,7 @@ function floatOn() {
   for (const o of scene.children) { if (o === lv) { for (const c of o.children) floatOne(c); } else floatOne(o); }
   if ((ball.ride || ball.plat) && !ball.gone) { const d = floorLift(ball.p.x, ball.p.z, ball.p.y - ball.rad); ball.holder.position.y += d; ball.holder.userData.fd = d; ball.holder.userData.ft = false; floated.push(ball.holder); }
 }
-function floatOff() { for (const r of rideFix) r.matrixAutoUpdate = true; rideFix.length = 0; for (const o of floated) { o.position.y -= o.userData.fd; if (o.userData.ft) o.quaternion.copy(o.userData.fq); } floated.length = 0; }
+function floatOff() { for (const r of rideFix) r.matrixAutoUpdate = true; rideFix.length = 0; for (const o of floated) { o.position.y -= o.userData.fd; if (o.userData.ft) o.rotation.copy(o.userData.fq); } floated.length = 0; }
 
 const movers = [];     // round things the marble can bump into: { x, z, r, top, vx, vz, e, kick, hit, off, pass, stomp, breakV }
 function addCollider(c) { c.hit = c.hit || 0; movers.push(c); return c; }

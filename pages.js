@@ -65,17 +65,19 @@ export function buildPages(ctx) {
     for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) if (at(i, j) !== y) return null;      // only a plain flat rectangle of it
     const ni = i1 - i0 + 1, nj = j1 - j0 + 1, bi = 0.5, bj = 0.5;            // half a tile is one chequer: that is the border
     const w = (ni - 2 * bi) * CS, d = (nj - 2 * bj) * CS; if (w < 3 || d < 3) return null;
-    const mat = ride(new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
-    const m = new THREE.Mesh(flat, mat); m.scale.set(d, 1, w); m.rotation.y = Math.PI / 2; m.position.set((i0 + i1 + 1) * CS / 2, y + 0.05, (j0 + j1 + 1) * CS / 2); m.renderOrder = 1; m.userData.noFloat = true; scene.add(m);      // turned a quarter, so it reads the right way up from the camera
-    const o = { g: m, mat, tex: null, x: m.position.x, z: m.position.z, t: 0, dead: false, k: 0, full: true };
+    // painted into the floor's own shader (not a sheet laid on top): it is the floor, so it bends, sags and ripples with it
+    const A = ctx.art, cx = (i0 + i1 + 1) * CS / 2, cz = (j0 + j1 + 1) * CS / 2;
+    const o = { art: true, tex: null, x: cx, z: cz, t: 0, dead: false, k: 0, full: true };
+    A.k.value = 0; A.rect.value.set(cx, cz, 1 / w, 1 / d);
     loader.load(mid(p.i), (tx) => {
       if (o.dead) { tx.dispose(); return; } tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
-      const ar = d / w; if (ar > 1) { tx.repeat.set(1, 1 / ar); tx.offset.set(0, (1 - 1 / ar) / 2); } else { tx.repeat.set(ar, 1); tx.offset.set((1 - ar) / 2, 0); }      // the picture is square: crop it to the floor, never stretch it
-      o.tex = tx; mat.map = tx; mat.needsUpdate = true;
+      const ar = d / w;      // the picture is square: crop it to the floor, never stretch it
+      if (ar > 1) A.uv.value.set(1, 1 / ar, 0, (1 - 1 / ar) / 2); else A.uv.value.set(ar, 1, (1 - ar) / 2, 0);
+      o.tex = tx; A.tex.value = tx;
     });
     objs.push(o); return o;
   }
-  function clear() { for (const o of objs) { o.dead = true; scene.remove(o.g); o.mat.dispose(); if (o.tex) o.tex.dispose(); } objs.length = 0; }
+  function clear() { for (const o of objs) { o.dead = true; if (o.art) { ctx.art.k.value = 0; ctx.art.tex.value = ctx.art.blank; } else { scene.remove(o.g); o.mat.dispose(); } if (o.tex) o.tex.dispose(); } objs.length = 0; }
 
   // ---------- a new course
   function level() {
@@ -135,7 +137,7 @@ export function buildPages(ctx) {
     }
     if (!forkSaid && G.mode === 'play' && !G.attract) for (const f of forks) if (Math.hypot(f.x - ctx.ball.p.x, f.z - ctx.ball.p.z) < 14) { forkSaid = true; if (G.talk) G.talk('fork', 0.8); break; }
     for (const o of objs) {
-      o.t += rdt; if (o.tex) o.k = Math.min(1, o.k + rdt * 1.5); o.mat.opacity = o.k;
+      o.t += rdt; if (o.tex) o.k = Math.min(1, o.k + rdt * 1.5); if (o.art) ctx.art.k.value = o.k; else o.mat.opacity = o.k;
       void o;
 
     }

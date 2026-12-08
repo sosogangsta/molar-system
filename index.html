@@ -107,6 +107,7 @@
   #thought { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); max-width: 70vw; text-align: center; font-family: var(--script);
     font-size: clamp(20px, 2.9vw, 36px); font-weight: 400; color: #fff; opacity: 0; transition: opacity .9s; text-shadow: 2px 2px 0 var(--ink), 0 0 16px var(--ink), 0 0 30px var(--violet); }
   #thought.on { opacity: .96; }
+  #hint.on ~ #thought.on { opacity: 0; }      /* one line of words at a time: while an instruction is up, the voice says its thought without the caption */
   #flash { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: clamp(70px, 19vw, 300px); font-style: italic; font-weight: 900;
     letter-spacing: -.02em; white-space: nowrap; color: #fff; mix-blend-mode: difference; opacity: 0; pointer-events: none; }
   #flash.on { opacity: .9; }

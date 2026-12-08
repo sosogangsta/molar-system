@@ -56,7 +56,7 @@ export function createTerrain() {
       return d;
     }`;
   const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-  const T = { on: false };
+  const T = { on: false, surf: 0, act: 0, onRipple: null, onBeat: null };
   // the same thing, for the marble. (the breathing wave is not in here: the course adds that itself.)
   function d(x, z, y) {
     if (!T.on) return 0;
@@ -89,7 +89,7 @@ export function createTerrain() {
     U.fTilt.value.set(0, 0, spawn ? spawn.x : 0, spawn ? spawn.z : 0); U.fSag.value.set(spawn ? spawn.x : 0, spawn ? spawn.z : 0, 0, 1 / (2 * 3.2 * 3.2));
     U.fMisc.value.set(0, 0, 0, 0); U.fBeat.value.set(0, 0, 0, 0); T.on = false;
   }
-  function ripple(x, z, size) { const r = U.fRip.value[S.rip++ % NR]; r.set(x, z, 0, size); }
+  function ripple(x, z, size) { const r = U.fRip.value[S.rip++ % NR]; r.set(x, z, 0, size); if (T.onRipple) T.onRipple(size); }
   // st: { dt, live (rolling, in play or the demo), x, y, z (the marble), ground (is it on the floor), vy, sleep (0..100), calm (0..1: hold everything still) }
   function update(st) {
     const dt = st.dt, e = (rate) => 1 - Math.exp(-rate * dt);
@@ -108,19 +108,22 @@ export function createTerrain() {
     S.wasGround = st.ground; if (!st.ground) S.vy = st.vy;
     for (const r of U.fRip.value) if (r.w !== 0) { r.z += dt; if (r.z > 4.5) r.set(0, 0, 0, 0); }
     // the swell: one hump, start to moon, again and again
-    S.swellQ += 15 * dt; if (S.swellQ > S.q1) S.swellQ = S.q0;
+    S.swellQ += 11 * dt;      // a little slower than a marble at full roll, so it can be caught and ridden if (S.swellQ > S.q1) S.swellQ = S.q0;
     const edge = Math.min(1, (S.swellQ - S.q0) / 12, (S.q1 - S.swellQ) / 12);
     U.fSwell.value.z = S.swellQ; U.fSwell.value.w = 1.5 * A.swell * Math.max(0, edge);
+    // surfing: how squarely the marble is sitting on the hump right now (0..1). the game pushes it along while this is up
+    { const su = (st.x * U.fSwell.value.x + st.z * U.fSwell.value.y - S.swellQ) / 7; T.surf = st.live && st.ground ? A.swell * Math.max(0, edge) * Math.exp(-su * su) : 0; }
     // the rest
     S.refY += (st.y - S.refY) * e(2.5);
     U.fMisc.value.set(0.2 * A.inhale * (0.5 - 0.5 * Math.cos(t * 0.7)), S.refY, 2.6 * A.rise, 0.05 * A.ribbon);
     // a heart, once you are waking: two thumps and a rest, quicker the less sleep is left
     const need = st.live ? Math.min(1, Math.max(0, (42 - st.sleep) / 30)) : 0;
-    S.beatPh = (S.beatPh + dt * (1.0 + need * 1.1)) % 1;
+    { const p0 = S.beatPh; S.beatPh = (S.beatPh + dt * (1.0 + need * 1.1)) % 1; if (need > 0 && S.beatPh < p0 && T.onBeat) T.onBeat(need); }
     const th = (p) => (p >= 0 && p < 0.22 ? Math.sin((p / 0.22) * Math.PI) : 0);
     U.fBeat.value.x = need * 0.42 * (th(S.beatPh) + 0.6 * th(S.beatPh - 0.3));
     U.fBeat.value.y = t * 0.5;
     S.breathe = 0.6 * A.breathe;
+    T.act = Math.max(A.breathe, A.tray, A.swell, A.rise, A.ribbon, A.inhale, need * 0.8);      // how much the floor is up to: what the hum follows
     T.on = k > 0.002 || S.sag > 0.002 || need > 0 || U.fRip.value.some((r) => r.w !== 0);
     U.fBeat.value.z = T.on ? 1 : 0;
   }

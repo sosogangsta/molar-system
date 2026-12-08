@@ -567,6 +567,10 @@ export function buildThings(ctx) {
         const eye = lib.eyeball.clone(true); eye.position.set(0, 0, 0); eye.scale.setScalar(0.43); socket.add(eye); moon.eyes.push(eye);
       }
       const m = moon, dummy = new THREE.Object3D();
+      // its mouth: the parts of the face that are mouth, each kept with where its middle is, so it can open about that
+      const mouths = []; let open = 0;
+      root.traverse((o) => { if (!o.isMesh) return; const nm = (o.name + ' ' + (o.material && o.material.name)).toLowerCase(); if (!/mouth|lips|tooth/.test(nm)) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); mouths.push({ o, c: o.geometry.boundingBox.getCenter(V()), p: o.position.clone(), main: /mouth/.test(nm) }); });
+      { const mm = mouths.find((q) => q.main); if (mm) for (const q of mouths) q.c = mm.c; }      // lips and teeth open about the middle of the mouth, so they stay together
       root.lookAt(ball.p);
       return {
         update(dt) {
@@ -576,6 +580,12 @@ export function buildThings(ctx) {
           root.scale.set(6.5 * (1 + 0.1 * sq), 6.5 * (1 - 0.2 * sq), 6.5 * (1 + 0.1 * sq));
           root.updateMatrixWorld(true); m.mouthW.copy(m.mouthLocal); root.localToWorld(m.mouthW);
           for (const eye of m.eyes) eye.lookAt(ball.p);
+          // the more teeth you are bringing, the wider it opens; and wider still as you get close
+          const near = 1 - Math.min(1, Math.hypot(ball.p.x - root.position.x, ball.p.z - root.position.z) / 70);
+          const want = Math.min(1, (G.teethInTow || 0) / 18) * (0.45 + 0.55 * near) + 0.25 * near + (G.state === 'feed' || G.state === 'slot' ? 0.5 : 0);
+          open += (Math.min(1.2, want) - open) * damp(2.5, dt);
+          const sy = 1 + 0.9 * open + 0.06 * open * Math.sin(G.time * 5), sx = 1 + 0.25 * open;
+          for (const q of mouths) { q.o.scale.set(sx, sy, 1); q.o.position.set(q.p.x + q.c.x * (1 - sx), q.p.y + q.c.y * (1 - sy), q.p.z); }
         },
       };
     },
@@ -628,8 +638,9 @@ export function buildThings(ctx) {
     for (const e of c.ents) {
       const mk = makers[e.type]; if (!mk) continue;
       let y = groundY(e.x, e.z); if (y < -1e8) y = lastY; else lastY = y;
-      const ent = mk(e, y); if (ent) ents.push(ent);
+      G.optNow = !!e.opt; const ent = mk(e, y); if (ent) ents.push(ent);
     }
+    G.optNow = false;
     scatterBelow(c);
     applyIrises();
   }

@@ -17,6 +17,8 @@ import { buildJournal } from './journal.js';
 import { buildPages } from './pages.js';
 import { TALK } from './talk.js';
 import { createTerrain, MOODS, moodsFor } from './terrain.js';
+import { createSound } from './sound.js';
+import { createSlot } from './slot.js';
 import { buildCards } from './cards.js';
 import { CS, STEP, RAIL_H, KIND, generate, buildCourseMeshes } from './course.js';
 
@@ -161,7 +163,10 @@ marbleTex.wrapS = marbleTex.wrapT = THREE.MirroredRepeatWrapping;
 marbleTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
 const core = createCore({ THREE, scene, G, F, skyTex });
-const { DreamShader, skyMat, emit, burst, updateParticles, A, sfx, glassU, glassMat, liquidU, liquidMat } = core;
+const { DreamShader, skyMat, emit, burst, updateParticles, A, glassU, glassMat, liquidU, liquidMat } = core;
+const sound = createSound({ A, G });
+// a sound effect: the recorded one if assets/sfx has one for this name, otherwise the synthesised one
+function sfx(name, a = 0) { if (!sound.play(name, a)) core.sfx(name, a); }
 const COLS = core.C;
 
 const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 });
@@ -233,11 +238,13 @@ const U = {
   time: { value: 0 }, flow: { value: 0 }, wave: { value: new THREE.Vector4(0, 0.19, 0.15, 0) },
   c0: { value: PALETTES[0][0].clone() }, c1: { value: PALETTES[0][1].clone() }, c2: { value: PALETTES[0][2].clone() }, c3: { value: PALETTES[0][3].clone() },
   lightDir: { value: LIGHT.clone() }, marble: { value: marbleTex }, gtex: { value: marbleTex }, stex: { value: marbleTex }, wtex: { value: marbleTex },
+  art: { value: marbleTex }, artRect: { value: new THREE.Vector4() }, artUV: { value: new THREE.Vector4(1, 1, 0, 0) }, artK: { value: 0 },      // the picture painted into the start floor
   gmix: { value: 0 }, gover: { value: 0 }, wmix: { value: 0 },
   ball: { value: V() }, ballR: { value: BALL_R }, goal: { value: V(0, 0, 12) }, feedGlow: { value: 0 }, cs: { value: CS },
 };
 const terrain = createTerrain(); Object.assign(U, terrain.uniforms);      // the living floor: every material that sits on the course moves with it
 const WAVE = terrain.glsl;
+terrain.onRipple = sound.ripple; terrain.onBeat = sound.beat;
 const RAMP = /* glsl */`
   uniform vec3 c0, c1, c2, c3;
   vec3 ramp(float t){
@@ -262,7 +269,7 @@ const mats = {
       }`,
     fragmentShader: /* glsl */`
       uniform sampler2D marble, gtex, stex; uniform float time, flow, gmix, gover, cs, ballR, feedGlow;
-      uniform vec3 lightDir, ball, goal;
+      uniform vec3 lightDir, ball, goal; uniform sampler2D art; uniform vec4 artRect, artUV; uniform float artK;
       ${RAMP}
       varying vec3 vW, vN, vKd; varying vec2 vUv;
       void main(){
@@ -327,6 +334,11 @@ const mats = {
 
         col *= 0.6 + 0.5 * max(dot(N, lightDir), 0.0);
         col += pow(max(dot(N, normalize(lightDir + Vd)), 0.0), 60.0) * 0.16;
+        // the page you woke up on: painted into the floor itself, so it can never part from it however the floor moves
+        if (artK > 0.001 && k > 5.5 && k < 6.5) {
+          vec2 a = vec2(0.5 - (vW.z - artRect.y) * artRect.w, 0.5 - (vW.x - artRect.x) * artRect.z);
+          if (a.x > 0.0 && a.x < 1.0 && a.y > 0.0 && a.y < 1.0) col = mix(col, texture2D(art, a * artUV.xy + artUV.zw).rgb * (0.8 + 0.25 * max(dot(N, lightDir), 0.0)), artK);
+        }
         // the marble's shadow
         float hgt = max(0.0, ball.y - ballR - vW.y);
         float sh = smoothstep(ballR * (1.3 + hgt * 0.05), ballR * 0.3, length(vW.xz - ball.xz)) * (0.6 / (1.0 + hgt * 0.14)) * step(vW.y, ball.y);
@@ -452,26 +464,101 @@ function groundY(x, z) { course.ground(x, z, gq2); return gq2.ok ? gq2.h : -1e9;
 function restY(x, z) { course.ground(x, z, gq2); return gq2.ok ? gq2.h0 : -1e9; }
 // how far the floor at (x, z) has moved from where it rests
 function floorLift(x, z, y) { const w = course.wave; return (w.amp > 0 ? w.amp * Math.sin(w.kx * x + w.kz * z + w.ph) : 0) + terrain.d(x, z, y); }
-const fixed = new WeakSet(), floated = [], _fb = new THREE.Box3(); let fixedDone = false;
-function floatOne(o) {
+const fixed = new WeakSet(), floated = [], _fb = new THREE.Box3(), _fq = new THREE.Quaternion(), _fn = V(), UP = V(0, 1, 0); let fixedDone = false;
+// ---- flat things lying on the floor: rings, glows, arrows, plates, shadows.
+// The floor does not only rise and fall, it bends: it dips under the marble and ripples when you land. A flat ring lifted as one
+// piece cannot follow that, and its edges go under. So anything flat and lying on the floor is drawn the way the floor is:
+// every point of it is moved by the floor's own displacement, in its shader. Such a mesh is held at its resting place
+// (whatever its parent is doing) and given a copy of its material that knows about the floor.
+const rideMats = new WeakMap(), rideFix = [], _rb = new THREE.Box3(), _rq = new THREE.Quaternion(); let rideTick = 0;
+function rideMat(m0) {
+  let m = rideMats.get(m0); if (m !== undefined) return m;
+  if (m0.isRawShaderMaterial || (m0.isShaderMaterial && /floorD|uniform vec4 wave/.test(m0.vertexShader))) { rideMats.set(m0, null); return null; }
+  m = m0.clone(); if (m0.isShaderMaterial) m.uniforms = m0.uniforms;      // the same uniforms, so whatever animates the original animates this
+  const prev = m0.onBeforeCompile, key = m0.customProgramCacheKey ? m0.customProgramCacheKey() : '';
+  m.onBeforeCompile = (sh, r) => {
+    if (prev) prev.call(m, sh, r);
+    Object.assign(sh.uniforms, terrain.uniforms, { wave: U.wave });
+    sh.vertexShader = WAVE + '\n' + sh.vertexShader.replace(/void\s+main\s*\(\s*\)/, 'void rideMain()')
+      + '\nvoid main(){ rideMain(); vec4 rw = modelMatrix * vec4(position, 1.0); gl_Position += projectionMatrix * viewMatrix * vec4(0.0, floorD(rw.xyz) + 0.03, 0.0, 0.0); }';
+  };
+  m.customProgramCacheKey = () => key + '|ride';
+  m.userData = { o: m0, op: m0.opacity, cs: -1 };
+  rideMats.set(m0, m); return m;
+}
+// which meshes under `root` are flat, lying on the floor, and the kind of thing that should bend with it
+function rideScan(root) {
+  const old = root.userData.rl; if (old) for (const o of old) if (o.userData.rm0 && o.material === rideMats.get(o.userData.rm0)) o.material = o.userData.rm0;
+  const list = []; root.updateMatrixWorld(true);
+  root.traverse((o) => {
+    if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || !o.geometry || !o.visible || o.userData.noFloat) return;
+    const m0 = o.material; if (!m0 || Array.isArray(m0) || !(m0.transparent || m0.isMeshBasicMaterial)) return;
+    const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); if (!g.boundingBox || g.boundingBox.isEmpty()) return;
+    _rb.copy(g.boundingBox).applyMatrix4(o.matrixWorld);
+    const h = _rb.max.y - _rb.min.y, w = Math.max(_rb.max.x - _rb.min.x, _rb.max.z - _rb.min.z); if (h > 0.15 || w < 0.8 || w > 40) return;
+    const fy = restY((_rb.min.x + _rb.max.x) / 2, (_rb.min.z + _rb.max.z) / 2); if (fy < -1e8 || Math.abs(_rb.min.y - fy) > 0.3) return;
+    const rm = rideMat(m0); if (!rm) return;
+    o.userData.rm0 = m0; o.material = rm; list.push(o);
+  });
+  return (root.userData.rl = list);
+}
+function rideSync(list) {
+  for (const o of list) {
+    const c = o.material, m0 = c.userData && c.userData.o; if (!m0) continue;
+    if (m0.opacity !== c.userData.op) c.userData.op = c.opacity = m0.opacity;
+    if (m0.color) { const cs = m0.color.r + m0.color.g * 1.7 + m0.color.b * 3.1; if (cs !== c.userData.cs) { c.userData.cs = cs; c.color.copy(m0.color); } }
+    if (c.map !== m0.map && m0.map !== undefined) { c.map = m0.map; c.needsUpdate = true; }
+    c.visible = m0.visible;
+  }
+}
+// One thing standing on the floor, moved to where the floor is now. Three rules:
+//  · a group that sits at the origin and holds things placed about the level (a pair of lamps, a row of pegs) is not one thing:
+//    each of its children is floated on its own, or the far one would sink while the near one hovered
+//  · short things (lamps, rings, plates, signs lying on the floor) also lean with the floor's slope, so a flat ring on a tilted
+//    floor lies on it instead of cutting through it. tall things stay upright: their tops would swing about
+//  · everything rides a hair above the floor, so nothing flat is ever level with it
+function floatOne(o, deep = 0) {
   if (fixed.has(o) || o.userData.noFloat || !o.visible) return;
-  let x, y, z;
-  if (o.position.x * o.position.x + o.position.z * o.position.z > 1e-4) { x = o.position.x; y = o.position.y; z = o.position.z; }
+  let x, y, z; const own = o.position.x * o.position.x + o.position.z * o.position.z > 1e-4;
+  if (own) { x = o.position.x; y = o.position.y; z = o.position.z; }
   else {
+    if (deep < 2 && !o.isMesh && o.children.length > 1 && o.userData.fsplit !== false) {
+      if (o.userData.fsplit === undefined) o.userData.fsplit = o.quaternion.w > 0.9999 && Math.abs(o.scale.x - 1) < 1e-3 && Math.abs(o.position.y) < 1e-3 && o.children.some((c) => c.position.x * c.position.x + c.position.z * c.position.z > 1e-4);
+      if (o.userData.fsplit) { for (const c of o.children) floatOne(c, deep + 1); return; }
+    }
     let a = o.userData.fa;
     if (a === undefined) { _fb.setFromObject(o); a = o.userData.fa = _fb.isEmpty() ? null : [(_fb.min.x + _fb.max.x) / 2, _fb.min.y, (_fb.min.z + _fb.max.z) / 2]; }
     if (!a) return; x = a[0]; y = a[1]; z = a[2];
   }
-  const d = floorLift(x, z, y); if (d === 0) return;
-  o.position.y += d; o.userData.fd = d; floated.push(o);
+  let rl = o.userData.rl; if (rl === undefined || (rideTick + o.id) % 90 === 0) rl = rideScan(o);
+  if (rl.length) { rideSync(rl); if (rl[0] === o) return; }      // a flat thing on its own: its shader does all of it
+  const d = floorLift(x, z, y); if (d === 0 && !terrain.on) return;
+  if (rl.length) { o.updateMatrixWorld(true); for (const r of rl) (r.userData.rw || (r.userData.rw = new THREE.Matrix4())).copy(r.matrixWorld); }
+  o.userData.fd = d + 0.03; o.position.y += o.userData.fd; o.userData.ft = false;
+  if (own && terrain.on) {
+    let hgt = o.userData.fh;
+    if (hgt === undefined) { o.position.y -= o.userData.fd; _fb.setFromObject(o); hgt = o.userData.fh = _fb.isEmpty() ? 99 : _fb.max.y - _fb.min.y; o.position.y += o.userData.fd; }
+    if (hgt < 3.6) {
+      const gx = (floorLift(x + 0.6, z, y) - floorLift(x - 0.6, z, y)) / 1.2, gz = (floorLift(x, z + 0.6, y) - floorLift(x, z - 0.6, y)) / 1.2, g2 = gx * gx + gz * gz;
+      if (g2 > 1e-5) {
+        const k = g2 > 0.16 ? 0.4 / Math.sqrt(g2) : 1;      // never more than about twenty degrees
+        if (!o.userData.fq) o.userData.fq = new THREE.Quaternion();
+        o.userData.fq.copy(o.quaternion); o.userData.ft = true;
+        _fq.setFromUnitVectors(UP, _fn.set(-gx * k, 1, -gz * k).normalize()); o.quaternion.premultiply(_fq);
+      }
+    }
+  }
+  // the flat parts of it stay exactly where they rest: their shader moves them, and must not be moved twice
+  if (rl.length) { o.updateMatrixWorld(true); for (const r of rl) { r.matrix.copy(r.parent.matrixWorld).invert().multiply(r.userData.rw); r.matrixAutoUpdate = false; r.matrixWorldNeedsUpdate = true; rideFix.push(r); } }
+  floated.push(o);
 }
 function floatOn() {
-  if (!course || (!terrain.on && !(course.wave.amp > 0))) return;
+  if (!course) return; rideTick++;
   const lv = things && things.kit ? things.kit.level : null;
   for (const o of scene.children) { if (o === lv) { for (const c of o.children) floatOne(c); } else floatOne(o); }
-  if ((ball.ride || ball.plat) && !ball.gone) { const d = floorLift(ball.p.x, ball.p.z, ball.p.y - ball.rad); ball.holder.position.y += d; ball.holder.userData.fd = d; floated.push(ball.holder); }
+  if ((ball.ride || ball.plat) && !ball.gone) { const d = floorLift(ball.p.x, ball.p.z, ball.p.y - ball.rad); ball.holder.position.y += d; ball.holder.userData.fd = d; ball.holder.userData.ft = false; floated.push(ball.holder); }
 }
-function floatOff() { for (const o of floated) o.position.y -= o.userData.fd; floated.length = 0; }
+function floatOff() { for (const r of rideFix) r.matrixAutoUpdate = true; rideFix.length = 0; for (const o of floated) { o.position.y -= o.userData.fd; if (o.userData.ft) o.quaternion.copy(o.userData.fq); } floated.length = 0; }
 
 const movers = [];     // round things the marble can bump into: { x, z, r, top, vx, vz, e, kick, hit, off, pass, stomp, breakV }
 function addCollider(c) { c.hit = c.hit || 0; movers.push(c); return c; }
@@ -625,7 +712,7 @@ function physics(h, b) {
     else { v.x += dx * a * h; v.z += dz * a * h; }
   }
   if (on) {
-    const fr = G.state === 'feed' ? 5 : slip ? 0.03 : k === KIND.STICKY ? 4.5 : il > 0.01 ? FRICTION * 0.6 : FRICTION * 1.7;
+    const fr = G.state === 'feed' || G.state === 'slot' ? 5 : slip ? 0.03 : k === KIND.STICKY ? 4.5 : il > 0.01 ? FRICTION * 0.6 : FRICTION * 1.7;
     const f = Math.exp(-fr * h); v.x *= f; v.z *= f;
   }
   if (active && input.jumpBuf > 0 && !F.noJump && (b.coyote > 0 || (b === ball && cards.airHop()))) {
@@ -674,7 +761,7 @@ function physics(h, b) {
 // ============================================================
 //  teeth: lying about, in tow, and on their way into the moon
 // ============================================================
-const trail = []; let trailAcc = 0;
+const trail = []; let trailAcc = 0, toothGo = 0, toothGap = 1, toothPh = 0;
 const chain = [];      // { t, gold }
 const pickups = [];    // { t, x, y, z, base, alt, gold, loose, life, vx, vy, vz, grace, phase }
 const flying = [];
@@ -700,7 +787,8 @@ function addPickup(x, z, gold = false, loose = false, alt = 0) {
   let base = restY(x, z);
   if (base < -1e8) { if (loose) base = ball.p.y - ball.rad; else base = lastBase; } else lastBase = base;
   const k = { t: getTooth(gold), x, z, y: base + 0.15 + alt, base, alt, gold, loose, life: loose ? 7 : 0, vx: 0, vy: loose ? rand(5, 9) : 0, vz: 0, grace: loose ? 0.5 : 0, phase: rand(6.28) };
-  pickups.push(k);
+  if (G.optNow) k.opt = true;
+  pickups.push(k); if (!loose && !k.opt) G.teethLevel = (G.teethLevel || 0) + 1;      // how many teeth this level set out
   return k;
 }
 function removePickup(i) { freeTooth(pickups[i].t); pickups.splice(i, 1); }
@@ -708,22 +796,24 @@ function scatter(n) {
   if (cards && cards.has.rope) return;                      // tied on
   for (let i = 0; i < n && chain.length; i++) {
     const c = chain.pop(); const hp = c.t.holder.position; freeTooth(c.t);
-    const k = addPickup(hp.x, hp.z, c.gold, true); const a = rand(6.28), s = rand(4, 9); k.vx = Math.cos(a) * s; k.vz = Math.sin(a) * s; k.y = hp.y;
+    const k = addPickup(hp.x, hp.z, c.gold, true); k.back = true; G.teethGot = Math.max(0, (G.teethGot || 0) - 1); const a = rand(6.28), s = rand(4, 9); k.vx = Math.cos(a) * s; k.vz = Math.sin(a) * s; k.y = hp.y;
   }
 }
 // the moon, or something like it, eats everything you were towing
 function eatChain() { const n = chain.length; while (chain.length) { const c = chain.pop(); burst(c.t.holder.position, 5, 5, COLS.CREAM, 0.4, 0.4); freeTooth(c.t); } return n; }
 function collect(i) {
   const k = pickups[i]; pickups.splice(i, 1);
+  if (!k.opt && (!k.loose || k.back)) G.teethGot = Math.min(G.teethLevel, (G.teethGot || 0) + 1);      // the level's own teeth, and any of them you dropped and picked up again
   if (chain.length >= MAX_CHAIN) { freeTooth(k.t); addScore(25); return; }
   if (!k.gold && cards.goldNext()) { freeTooth(k.t); k.t = getTooth(true); k.gold = true; }      // the tooth card
   chain.push({ t: k.t, gold: k.gold });
   if (chain.length > G.longest) G.longest = chain.length;
-  addScore(k.gold ? 15 : 5); G.pulse = Math.max(G.pulse, k.gold ? 0.35 : 0.14);
+  addScore((k.gold ? 15 : 5) * (1 + Math.floor((G.flow || 0) * 4 + 1e-6))); G.pulse = Math.max(G.pulse, k.gold ? 0.35 : 0.14);
   _a.set(k.x, k.y + 0.8, k.z); burst(_a, k.gold ? 12 : 6, 6, k.gold ? COLS.GOLD : COLS.WHITE, 0.4, 0.4);
   sfx(k.gold ? 'gold' : 'collect', chain.length);
 }
 function clearTeeth() {
+  G.teethLevel = 0; G.teethGot = 0;
   while (pickups.length) removePickup(pickups.length - 1);
   while (chain.length) freeTooth(chain.pop().t);
   while (flying.length) freeTooth(flying.pop().t);
@@ -806,7 +896,7 @@ function talk(kind, chance = 1, force = false) {
   if ((!force && (G.talkCd || 0) > 0) || Math.random() > chance) return false;
   let b = talkBag[kind];
   if (!b || !b.length) { b = talkBag[kind] = TALK[kind].slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = b[i]; b[i] = b[j]; b[j] = t; } }
-  const line = b.pop(); fever.thought(line, 5); fever.say(line, { vol: 0.55, rate: 0.9, soft: true }); G.talkCd = 6; return true;
+  const line = b.pop(); fever.thought(line, 5); fever.say(line, { vol: 0.9, rate: 0.9, soft: true }); G.talkCd = 6; return true;
 }
 G.talk = talk;
 function talkTick(rdt) {
@@ -818,7 +908,7 @@ function hurt(amount, label, heat = 0, dx = 0, dz = 0) {
   if ((G.mode !== 'play' && !G.attract) || ball.inv > 0 || G.state !== 'roll' || ball.ride) return false;
   amount = Math.max(1, Math.round(amount * Math.min(1, 0.5 + 0.1 * G.depth)));      // the first few dreams hit softer
   if (!G.attract) { amount = cards.onHurt(amount, label); if (amount <= 0) { ball.inv = 1.3; return false; } }      // a card took it
-  ball.inv = 1.3; G.hurt = 1; G.shake = Math.max(G.shake, 0.6); G.hitstop = 0.06; talk('hit', 0.35);
+  ball.inv = 1.3; G.hurt = 1; G.shake = Math.max(G.shake, 0.6); G.hitstop = 0.06; G.flow = 0; talk('hit', 0.35);
   if (!G.attract) { G.sleep -= amount; fever.S.heat += heat * 0.5; fever.onHit(); }
   const l = Math.hypot(dx, dz);
   if (l > 0.01) { ball.v.x += (dx / l) * 9; ball.v.z += (dz / l) * 9; ball.v.y = Math.max(ball.v.y, 6); }
@@ -837,7 +927,7 @@ function lose(why, cost) {
   if (eyes.length && swapEye()) return;
   closeEyes(false);
   G.state = 'gone'; G.stateT = 0; ball.gone = true; G.falls++;
-  const n = cards.has.rope ? 0 : Math.min(chain.length, 3); for (let i = 0; i < n; i++) freeTooth(chain.pop().t);
+  const n = cards.has.rope ? 0 : Math.ceil(chain.length / 2); if (n) G.teethGot = Math.floor((G.teethGot || 0) / 2); for (let i = 0; i < n; i++) freeTooth(chain.pop().t);      // a fall costs half of what you were towing
   if (!G.attract) { G.sleep -= cost; fever.S.heat += 0.1; }
   G.grace = 15;                                   // the road back to where you fell is free, for a while
   G.hurt = 0.8; G.shake = Math.max(G.shake, 0.5);
@@ -934,6 +1024,7 @@ function buildLevel(depth) {
 function setDepth(d) {
   G.depth = d;
   fever.stopAll(); fever.S.next = Math.max(fever.S.next, 5);
+  fever.S.lvl = 0; fever.S.cap = clamp(5 + Math.floor(Math.random() * 3) + Math.floor(d / 3), 5, 10);      // how many symptoms this level may have: 5 to 10, more the deeper it is
   buildLevel(d);
   things.onDepth(d);
   announce((pages && pages.title()) || DEPTH_LINES[d] || pick(DEEP_LINES), 'DEPTH ' + d + ' · ' + Math.round(course.length / 2) + ' STEPS TO THE MOON');
@@ -946,9 +1037,9 @@ function resetRun(attract) {
   cards.reset(); if (pages) pages.begin();
   G.attract = attract; G.debugBot = false;
   G.playTime = 0; G.score = 0; G.sleep = 100; G.fed = 0; G.longest = 0; G.snoozed = 0; G.falls = 0;
-  G.shake = 0; G.hitstop = 0; G.hurt = 0; G.magnet = 0; G.pulse = 0; G.combo = 0; G.comboTotal = 0; G.hints.clear();
+  G.shake = 0; G.hitstop = 0; G.hurt = 0; G.magnet = 0; G.pulse = 0; G.combo = 0; G.comboTotal = 0; G.flow = 0; G.hints.clear();
   G.fake = false; G.falseWoke = false; G.flipT = 0; G.eyesT = 0;
-  fever.reset(); ball.size = 1; ball.slosh.set(0, 0, 0); ball.sloshV.set(0, 0, 0);
+  fever.reset(); fever.S.lvl = 0; fever.S.cap = 5 + Math.floor(Math.random() * 3); ball.size = 1; ball.slosh.set(0, 0, 0); ball.sloshV.set(0, 0, 0);
   G.depth = attract ? 1 + ((Math.random() * 4) | 0) : 1;
   buildLevel(G.depth);
   things.onDepth(G.depth, true);
@@ -1042,10 +1133,11 @@ function stillAsleep() {
 
 // ---------- the bottom of the hill: dinner ----------
 function updateGoal(dt) {
+  if (slot) slot.idle(dt);
   const g = things.goal, m = things.moon; if (!g || !m) return;
   const d = Math.hypot(ball.p.x - g.x, ball.p.z - g.z);
   if (G.state === 'roll' && !ball.gone && d < g.r * 0.72 && ball.grounded && Math.abs(ball.p.y - ball.rad - g.y) < 1.6) {
-    G.state = 'feed'; G.stateT = 0; G.combo = 0; G.comboTotal = 0; G.feedT = 0.45; G.fed0 = 0;
+    G.state = 'feed'; G.stateT = 0; G.combo = 0; G.comboTotal = 0; G.feedT = 0.45; G.fed0 = 0; G.goldFed = 0;
     if (eyes.length) { const n = eyes.length, v = addScore(250 * n * G.depth); closeEyes(true); if (G.mode === 'play') popup('ALL EYES ON THE MOON +' + v, above(5.5), 'gold'); }
     ghostFinish();
     if (!G.attract) fever.stopAll();
@@ -1062,9 +1154,10 @@ function updateGoal(dt) {
       flying.push({ t: c.t, gold: c.gold, from: c.t.holder.position.clone(), u: 0, dur: 0.5, k: G.combo, spin: rand(-9, 9) });
     }
     if (!chain.length && !flying.length && G.stateT > 0.9) finishFeed();
+  } else if (G.state === 'slot') { slot.tick(dt);
   } else if (G.state === 'descend') {
     if (G.stateT > 1.0) fever.T.flip = 0.03;
-    if (G.stateT > 1.45) { if (G.attract) { G.depth = 1 + ((Math.random() * 5) | 0); buildLevel(G.depth); things.onDepth(G.depth, true); } else setDepth(G.depth + 1); }
+    if (G.stateT > 1.45) { if (G.attract) { G.depth = 1 + ((Math.random() * 5) | 0); buildLevel(G.depth); things.onDepth(G.depth, true); } else { const skip = G.skip || 0; G.skip = 0; setDepth(G.depth + 1 + skip); dropIn(); } }
   }
   for (let i = flying.length - 1; i >= 0; i--) {
     const f = flying[i]; f.u += dt / f.dur;
@@ -1076,8 +1169,8 @@ function updateGoal(dt) {
     if (Math.random() < 0.5) emit(f.t.holder.position, rand(-1, 1), rand(-1, 1), rand(-1, 1), f.gold ? COLS.GOLD : COLS.CREAM, 0.35, 0.4);
     if (f.u >= 1) {
       const val = addScore(10 * f.k * (f.gold ? 3 : 1));
-      G.comboTotal += val; G.fed++; G.fed0 = (G.fed0 || 0) + 1;
-      if (!G.attract) G.sleep = Math.min(100, G.sleep + (f.gold ? 4 : 1.6));
+      G.comboTotal += val; G.fed++; G.fed0 = (G.fed0 || 0) + 1; if (f.gold) G.goldFed = (G.goldFed || 0) + 1;
+      if (!G.attract) G.sleep = Math.min(100, G.sleep + (f.gold ? 4 : 1.2));
       m.squash = 1; G.pulse = Math.min(0.4, G.pulse + 0.2);              // a flicker per tooth, not a white-out G.shake = Math.max(G.shake, 0.16);
       burst(mw, 9, 7, COLS.CREAM, 0.6, 0.5, 20);
       feedTally(G.fed0 + ' TEETH  ·  +' + G.comboTotal.toLocaleString(), true, f.gold);
@@ -1098,13 +1191,28 @@ function feedTally(text, on, gold) {
   elTally.style.opacity = on ? 1 : 0; elTally.style.borderColor = gold ? '#ffb01f' : '#1ef2e3';
   if (on && elTally.animate) elTally.animate([{ transform: 'translateX(-50%) skewX(-8deg) scale(1.12)' }, { transform: 'translateX(-50%) skewX(-8deg) scale(1)' }], { duration: 140 });
 }
+// the way down is through the moon: it draws the marble up into its mouth, and the next dream starts with the marble
+// falling out of the sky onto the floor it wakes on. one fall, not a cut.
+function swallow(dt) {
+  const m = things.moon, u = clamp((G.stateT - 0.1) / 1.1, 0, 1), e = u * u * (3 - 2 * u);
+  if (!ball.sw) ball.sw = ball.p.clone();
+  ball.p.lerpVectors(ball.sw, m.mouthW, e); ball.p.y += Math.sin(u * Math.PI) * 2.2; ball.v.set(0, 0, 0); ball.grounded = false;
+  ball.size = lerp(ball.size, 1 - 0.75 * e, damp(12, dt));
+  if (u > 0.92 && !ball.swDone) { ball.swDone = true; m.squash = 1; sfx('chomp', 3); }
+}
+function dropIn() {
+  ball.sw = null; ball.swDone = false; ball.size = 0.5;
+  ball.p.y += 4.2; ball.lastY = ball.p.y; ball.v.set(0, -3, 0); ball.grounded = false; ball.airT = 1; ball.soft = 1; cam.snap = true;
+}
 function finishFeed() {
   G.state = 'descend'; G.stateT = 0; setTimeout(() => feedTally('', false), 1600);
   const bonus = addScore(150 * G.depth);
   if (!G.attract) G.sleep = Math.min(100, G.sleep + 12);
   feedTally((G.combo ? G.combo + ' TEETH  ·  +' + G.comboTotal.toLocaleString() + '  ·  ' : '') + 'DEPTH ' + G.depth + ' CLEARED +' + bonus.toLocaleString(), true, true);
   sfx('feedDone', G.combo);
-  if (G.mode === 'play') { pages.cleared(); talk('feed', 0.5); }
+  // enough teeth, and the moon lets you pull the arm: three of a kind sends you more than one dream down
+  const pull = G.mode === 'play' && !G.attract && slot && slot.start(G.teethGot || 0, G.teethLevel || 0);
+  if (G.mode === 'play') { pages.cleared(); if (!pull) talk('feed', 0.5); }
 }
 
 // ============================================================
@@ -1391,14 +1499,38 @@ function simulate(dt) {
   ball.size = lerp(ball.size, F.size, damp(5, dt));
   ball.rad = BALL_R * ball.size * (F.naked ? 0.62 : 1);
   terrain.update({ dt, live: (G.mode === 'play' || G.attract) && G.state === 'roll' && !ball.gone, x: ball.p.x, y: ball.p.y - ball.rad, z: ball.p.z, ground: ball.grounded && !ball.ride && !ball.plat, vy: ball.v.y, sleep: G.attract ? 100 : G.sleep, calm: ball.ride || ball.plat ? 1 : 0 });
-  if (G.moodT > 0 && G.mode === 'play' && G.state === 'roll') { G.moodT -= dt; if (G.moodT <= 0 && G.moods && G.moods.length) hint(G.moods.map((m) => MOODS[m].line).join(' '), 7); }
+  if (G.moodT > 0 && G.mode === 'play' && G.state === 'roll') { G.moodT -= dt; if (G.moodT <= 0 && G.moods && G.moods.length) hint(G.moods.map((m) => MOODS[m].line).join(' '), 4.5); }
+  {
+    const spd = Math.hypot(ball.v.x, ball.v.z), rolling = G.mode === 'play' && G.state === 'roll' && !ball.gone;
+    // the swell can be surfed: sit on the hump and it carries you
+    if (terrain.surf > 0.01 && ball.grounded && !ball.ride && rolling) {
+      const hx = U.fSwell.value.x, hz = U.fSwell.value.y;
+      if (ball.v.x * hx + ball.v.z * hz < 19) { ball.v.x += hx * 11 * terrain.surf * dt; ball.v.z += hz * 11 * terrain.surf * dt; }
+    }
+    // flow: keep moving and it builds; dawdle and it goes. it slows the waking and sweetens every tooth. the teeth show it
+    const f0 = G.flow || 0;
+    if (rolling) {
+      const gain = (1 + 0.6 * terrain.S.amp.rise + 1.2 * terrain.surf) / 9;      // committing to a road that is still arriving, or riding the swell, builds it faster
+      G.flow = clamp(f0 + dt * (spd > 10.5 || ball.ride ? gain : spd < 5 ? -1 / 1.5 : -1 / 7), 0, 1);
+      const s0 = Math.floor(f0 * 4 + 1e-6), s1 = Math.floor(G.flow * 4 + 1e-6); if (s1 > s0) sound.flowUp(s1);
+    } else if (G.state !== 'feed') G.flow = Math.max(0, f0 - dt * 0.5);
+    enamelMat.emissiveIntensity = 0.42 + 0.9 * G.flow; goldMat.emissiveIntensity = 0.12 + 0.55 * G.flow;
+    const kd = ball.kind;
+    sound.update({
+      dt: rawDt, live: rolling || (G.mode === 'play' && G.state === 'feed'), speed: spd, ground: ball.grounded && !ball.ride,
+      kind: kd === KIND.ICE ? 'ice' : kd === KIND.STEEL || kd === KIND.BELT ? 'steel' : kd === KIND.BOUNCE || kd === KIND.STICKY ? 'soft' : 'tile',
+      tilt: Math.hypot(U.fTilt.value.x, U.fTilt.value.y), lift: terrain.d(ball.p.x, ball.p.z, ball.p.y - ball.rad), act: terrain.act,
+      sleep: G.sleep, teeth: chain.length, gold: chain.reduce((n, c) => n + (c.gold ? 1 : 0), 0), flow: G.flow,
+    });
+  }
   course.wave.amp = Math.max(F.wave, terrain.breathe()); course.wave.ph = G.time * 1.7;
   U.wave.value.set(course.wave.amp, course.wave.kx, course.wave.kz, course.wave.ph);
 
   ball.landed = 0; ball.bounced = false;
   if (!ball.gone) {
     ball.pv.copy(ball.v);
-    if (ball.ride) toys.ride(dt);                              // on a wire, in a pipe, out of a cannon: something else is driving
+    if (G.state === 'descend' && !G.attract && things.moon) swallow(dt);      // dinner is over: the moon has you
+    else if (ball.ride) toys.ride(dt);                              // on a wire, in a pipe, out of a cannon: something else is driving
     else if (dt > 0) {
       // As many equal steps as keep each one at 1/120 s or under, adding up to exactly this frame. A fixed step with a
       // remainder carried over leaves the marble still on some frames and moves it twice on others whenever the screen's
@@ -1417,7 +1549,8 @@ function simulate(dt) {
   // landings
   if (ball.bounced) { thump(16); _a.copy(ball.p).setY(ball.p.y - ball.rad); burst(_a, 10, 8, COLS.PINK, 0.4, 0.5); }
   if (ball.landed > 0 && G.state === 'roll') {
-    const imp = ball.landed * F.fragile;
+    const imp = ball.soft ? 0 : ball.landed * F.fragile; ball.soft = 0;
+    if (ball.landed > 9) cam.dip = Math.max(cam.dip || 0, Math.min(1, (ball.landed - 9) / 14));
     ball.squash = Math.max(ball.squash, Math.min(1, ball.landed / 22));
     if (imp > SHATTER) { glassBreak(); lose('SHATTERED', 10); }
     else if (imp > CRACK) {
@@ -1465,7 +1598,7 @@ function simulate(dt) {
     if (G.state === 'roll' && ball.grounded && G.s > G.far) G.far = G.s;
     const back = G.grace > 0 && (G.state === 'gone' || G.s < G.far - 1);     // retracing ground you already covered
     if (G.grace > 0 && G.state === 'roll') { G.grace -= dt; if (!back) G.grace = 0; }
-    if (G.state === 'roll' || G.state === 'gone') { if (G.levelT > 3 && !back) G.sleep -= dt * Math.min(1.6, 0.85 + 0.05 * G.depth) * F.drain; }
+    if (G.state === 'roll' || G.state === 'gone') { if (G.levelT > 3 && !back) G.sleep -= dt * Math.min(2.3, 0.9 + 0.11 * G.depth) * F.drain * (1 - 0.4 * (G.flow || 0)); }
     if (G.sleep <= 0) die();
   }
   if (G.mode === 'dying') { G.dyingT += dt; if (G.dyingT > 1.25) showOver(); }
@@ -1545,14 +1678,15 @@ function updateTeeth(dt) {
     k.t.holder.position.set(k.x, k.y + bob, k.z);
     k.t.holder.rotation.y = G.time * (k.gold ? 2.6 : 1.4) + k.phase;
   }
-  // in tow: a conga line of teeth hopping after you
-  const n = chain.length;
+  // in tow: a conga line of teeth hopping after you. they hurry and chatter when you do, and bunch up behind you when you stop
+  const n = chain.length; G.teethInTow = n;
+  { const sp = ball.gone ? 0 : Math.hypot(ball.v.x, ball.v.z), go = Math.min(1, sp / 9); toothGo = lerp(toothGo, go, damp(4, dt)); toothGap = lerp(toothGap, 0.62 + 0.38 * go, damp(2.5, dt)); toothPh += dt * (5 + 9 * toothGo); }
   for (let i = 0; i < n; i++) {
-    const c = chain[i], ti = Math.min(trail.length - 1, Math.round(((i + 1) * GAP) / TSTEP) + 2), tp = trail[ti], tq = trail[Math.max(0, ti - 3)];
-    const hop = Math.abs(Math.sin(G.time * 10 - i * 0.75));
+    const c = chain[i], ti = Math.min(trail.length - 1, Math.round(((i + 1) * GAP * toothGap) / TSTEP) + 2), tp = trail[ti], tq = trail[Math.max(0, ti - 3)];
+    const hop = Math.abs(Math.sin(toothPh - i * 0.75)) * (0.35 + 0.65 * toothGo + 0.35 * (G.flow || 0));
     c.t.holder.position.set(tp.x, tp.y + 0.05 + hop * 0.55, tp.z);
     c.t.holder.rotation.y = Math.atan2(tq.x - tp.x, tq.z - tp.z);
-    c.t.model.rotation.z = Math.sin(G.time * 10 - i * 0.75) * 0.12;
+    c.t.model.rotation.z = Math.sin(toothPh - i * 0.75) * 0.12;
     const s = 1.05; c.t.model.scale.set(s * (1.1 - hop * 0.1), s * (0.9 + hop * 0.14), s * (1.1 - hop * 0.1));
     c.t.holder.visible = !ball.gone;
   }
@@ -1574,7 +1708,7 @@ function updateCamera(dt) {
   // the thing we are looking at: a little ahead of the marble, and never chasing it down a hole
   const ahead = cam.mode === 1 ? 9 : 6;
   _a.set(ball.p.x + cam.pd.dx * ahead, ball.gone ? cam.focus.y : Math.max(ball.p.y, ball.lastY - 8), ball.p.z + cam.pd.dz * ahead);
-  const moonAt = !title && (G.state === 'feed' || (G.state === 'descend' && G.stateT < 0.8)) && things.moon ? things.moon.root.position : null;
+  const moonAt = !title && (G.state === 'feed' || G.state === 'slot' || (G.state === 'descend' && G.stateT < 0.8)) && things.moon ? things.moon.root.position : null;
   if (moonAt) { _a.x = lerp(ball.p.x, moonAt.x, 0.5); _a.z = lerp(ball.p.z, moonAt.z, 0.5); _a.y = lerp(ball.p.y, moonAt.y, 0.62); wantDist *= 1.12; }      // dinner: frame the plate and the face together
   if (cam.snap) { cam.focus.copy(_a); cam.yaw = wantYaw; cam.pitch = wantPitch; cam.dist = wantDist; cam.snap = false; }
   cam.focus.x = lerp(cam.focus.x, _a.x, damp(moonAt ? 3 : 6, dt)); cam.focus.z = lerp(cam.focus.z, _a.z, damp(moonAt ? 3 : 6, dt)); cam.focus.y = lerp(cam.focus.y, _a.y, damp(moonAt ? 3 : ball.grounded ? 5 : 2.2, dt));
@@ -1587,8 +1721,14 @@ function updateCamera(dt) {
     camera.position.x += rand(-s, s); camera.position.y += rand(-s, s); camera.position.z += rand(-s, s);
     G.shake = Math.max(0, G.shake - dt * 2.6);
   }
+  // weight: the camera sinks a touch when the marble lands hard, and leans a degree or so into a turn. never more than that
+  cam.dip = Math.max(0, (cam.dip || 0) - dt * 2.2 * (0.25 + (cam.dip || 0)));
+  if (cam.dip > 0.001) { const dp = cam.dip * (2 - cam.dip) * 1.1; camera.position.y -= dp; cam.focus.y -= dp * 0.35; }
   camera.up.set(0, 1, 0); camera.lookAt(cam.focus);
-  cam.roll = lerp(cam.roll, Math.sin(G.time * 0.4) * 0.004 * Math.min(G.depth, 5) + (title ? 0 : F.roll + F.upside * Math.PI), damp(4, dt));
+  if (cam.dip > 0.001) cam.focus.y += cam.dip * (2 - cam.dip) * 1.1 * 0.35;
+  const side = title || ball.gone || ball.ride ? 0 : clamp((ball.v.x * Math.cos(yaw) - ball.v.z * Math.sin(yaw)) / 14, -1, 1);
+  cam.lean = lerp(cam.lean || 0, side * 0.022, damp(2.5, dt));
+  cam.roll = lerp(cam.roll, Math.sin(G.time * 0.4) * 0.004 * Math.min(G.depth, 5) + (title ? 0 : F.roll + F.upside * Math.PI) - cam.lean, damp(4, dt));
   camera.rotateZ(cam.roll);
   const fov = 30 + Math.min(4, (G.depth - 1) * 0.4) + G.pulse * 2 + (title ? 0 : F.fov * 0.6);
   if (Math.abs(camera.fov - fov) > 0.03) { camera.fov = lerp(camera.fov, fov, damp(4, dt)); camera.updateProjectionMatrix(); }
@@ -1792,7 +1932,7 @@ function draw(rdt) {
 //  the fever, the things, the journal
 // ============================================================
 const helpers = { rand, pick, clamp, lerp, damp, V, easeOut, easeOutBack, randDir: core.randDir };
-let things = null, journal = null, toys = null, cards = null, pages = null;
+let things = null, journal = null, toys = null, cards = null, pages = null, slot = null;
 const fever = createFever({
   THREE, scene, camera, G, F, ball, lib, chain, hud, A, dream, liquidU, flatCircle, unitOf, h: helpers,
   emit, burst, announce, popup, addScore, addPickup, hurt, C: COLS, talk: TALK.idle,
@@ -1860,7 +2000,8 @@ journal = buildJournal({
   stuff: { get M() { return things.M; }, url: (cat, f) => things.url(cat, f) },
   setPaused(on) { if (G.mode === 'play' && G.paused !== on) togglePause(); },
 });
-pages = buildPages({ floor: terrain, waveU: U.wave,  THREE, scene, camera, G, journal, things, hint, groundY: restY, ball, h: helpers, course: () => course, camMode: () => cam.mode });
+slot = createSlot({ THREE, scene, G, A, sfx, burst, COLS, chrome: goldMat, cam, ball, get things() { return things; }, fever, feedTally, addScore, groundY, h: { clamp, lerp, pick, easeOutBack } });
+pages = buildPages({ floor: terrain, art: { tex: U.art, rect: U.artRect, uv: U.artUV, k: U.artK, blank: marbleTex }, waveU: U.wave,  THREE, scene, camera, G, journal, things, hint, groundY: restY, ball, h: helpers, course: () => course, camMode: () => cam.mode });
 
 // ---------- boot ----------
 $('titleBest').innerHTML = (G.best ? 'BEST DREAM ' + G.best.toLocaleString() + '  ·  ' : '') + 'PAINTINGS: WEAVE  ·  MODELS: BLENDER + POLY PIZZA ARTISTS (SEE CREDITS)  ·  <a href="./planet.html">THE PLANET VERSION</a>';

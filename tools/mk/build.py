@@ -85,6 +85,9 @@ head = open(os.path.join(HERE, 'fever_head.js')).read()
 mid = open(os.path.join(HERE, 'fever_mid.js')).read()
 a = cut(fever, 76, 275, '// ============================================================ sound and voice', '}')
 b = cut(fever, 687, 793, '// ============================================================ per-frame', '}')
+# the voice, a little louder
+a = sub(a, "u.volume = o.vol || 0.7;", "u.volume = o.vol || 0.95;")
+a = sub(a, "say(s.title, { vol: 0.5 });", "say(s.title, { vol: 0.85 });")
 b = sub(b, "S.temp = Math.min(42.2, 37 + S.t / 52 + S.heat);", "S.heat = Math.max(0, S.heat - dt * 0.012);\n    S.temp = Math.min(42.2, 37 + (G.depth - 1) * 0.42 + S.t / 400 + S.heat);")
 # the screen should not warp much: the fever is weather, not seasickness
 b = sub(b, "F.roll = Math.sin(S.t * 0.6) * 0.012 * h * h; F.fov = Math.sin(S.t * 0.9) * h * 0.8;", "F.roll = Math.sin(S.t * 0.6) * 0.004 * h * h; F.fov = Math.sin(S.t * 0.9) * h * 0.3;")
@@ -98,9 +101,15 @@ b = sub(b, "T.zoom = clamp((h - 0.8) / 3, 0, 0.8);", "T.zoom = clamp((h - 0.8) /
 b = sub(b, "Math.max(2.5, 8.5 - h * 1.7) * rand(0.8, 1.25)", "(Math.max(2.5, 8.5 - h * 1.7) + Math.max(0, 5 - G.depth) * 1.5) * rand(0.8, 1.25)")
 # the voice: the old lines and the new ones (talk.js) in one shuffled bag, said aloud more often, and never over another line
 b = sub(b, "if (S.thoughtT <= 0) { S.thoughtT = rand(9, 16) - Math.min(4, h); const line = pick(THOUGHTS); thought(line); if (Math.random() < 0.3) say(line, { vol: 0.45, rate: 0.78 }); }",
-        "if (S.thoughtT <= 0) { if ((G.talkCd || 0) > 0) S.thoughtT = 2.5; else { S.thoughtT = rand(8, 14) - Math.min(4, h); const line = nextLine(); thought(line, 5); if (line.split(' ').length <= 5 && Math.random() < 0.8) say(line, { vol: 0.5, rate: 0.9, soft: true }); G.talkCd = 5; } }")
+        "if (S.thoughtT <= 0) { if ((G.talkCd || 0) > 0) S.thoughtT = 2.5; else { S.thoughtT = rand(8, 14) - Math.min(4, h); const line = nextLine(); thought(line, 5); if (line.split(' ').length <= 5 && Math.random() < 0.8) say(line, { vol: 0.85, rate: 0.9, soft: true }); G.talkCd = 5; } }")
 b = sub(b, "function onHit() { S.heat += 0.12;", "function onHit() { S.heat += 0.07;")
 b = sub(b, "S.thoughtT = 9; S.flashT = 18; S.lieT = 14; S.last = '';", "S.thoughtT = 9; S.flashT = 18; S.lieT = 14; S.last = ''; S.next = 13; S.auraNext = 22;")
+# a level gets 5 to 10 symptoms and auras in all (marble.js sets S.cap and clears S.lvl on each new level), handed out as you
+# get along the course so they are spread over it; if the level is running behind five, the next one comes sooner
+a = sub(a, "S.seen.add(id); S.last = s.title;", "S.seen.add(id); S.lvl = (S.lvl || 0) + 1; S.last = s.title;")
+b = sub(b, "    S.next -= dt;\n    if (S.next <= 0) {", "    const cL = ctx.course().length, prog = cL > 0 ? clamp(G.s / cL, 0, 1) : 1, cap = S.cap || 8;\n    const room = () => (S.lvl || 0) < Math.min(cap, 1 + Math.floor(cap * prog));\n    if ((S.lvl || 0) < Math.floor(5 * prog)) S.next = Math.min(S.next, 2);\n    S.next -= dt;\n    if (S.next <= 0) {")
+b = sub(b, "S.next = n < lim && startRandom(false)", "S.next = n < lim && room() && startRandom(false)")
+b = sub(b, "&& startRandom(true) ?", "&& room() && startRandom(true) ?")
 b = sub(b, "    S, T, defs, order, things, CAMS, cardArt, showArt, update, draw, hudUpdate, scoreText, reset, onHit, onDie, stats,",
         "    S, T, defs, order, things, CAMS, cardArt, showArt, update, draw, hudUpdate, scoreText, reset, onHit, onDie, stats, endLie,")
 open(os.path.join(ROOT, 'mfever.js'), 'w').write(head + a + '\n' + mid + b + '\n')

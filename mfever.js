@@ -91,7 +91,7 @@ export function createFever(ctx) {
       if (synth.speaking || synth.pending) { if (o.soft || synth.pending) return; }
       const u = new SpeechSynthesisUtterance(String(text).toLowerCase());
       if (voice) u.voice = voice;
-      u.rate = o.rate || 0.82; u.pitch = o.pitch || 0.5; u.volume = o.vol || 0.7;
+      u.rate = o.rate || 0.82; u.pitch = o.pitch || 0.5; u.volume = o.vol || 0.95;
       synth.speak(u);
     } catch (e) { /* the voice is optional */ }
   }
@@ -233,9 +233,9 @@ export function createFever(ctx) {
     if (def.pre) def.pre(s);
     s.title = typeof def.title === 'function' ? def.title(s) : def.title;
     S.active.push(s); S.recent.push(id); if (S.recent.length > 6) S.recent.shift();
-    S.seen.add(id); S.last = s.title; pillsDirty = true;
+    S.seen.add(id); S.lvl = (S.lvl || 0) + 1; S.last = s.title; pillsDirty = true;
     if (def.start) def.start(s);
-    if (def.aura) { thought(s.title.toLowerCase(), 3.2); if (Math.random() < 0.5) say(s.title, { vol: 0.5 }); whoosh(0.5); if (cardArt[id]) showCard(s); }
+    if (def.aura) { thought(s.title.toLowerCase(), 3.2); if (Math.random() < 0.5) say(s.title, { vol: 0.85 }); whoosh(0.5); if (cardArt[id]) showCard(s); }
     else {
       S.count++;
       announce(s.title, def.sub || ''); const line = $('announce').firstChild; if (line && line.classList) line.classList.add('symptom');
@@ -547,15 +547,18 @@ export function createFever(ctx) {
 
     // the director writes prescriptions
     const lim = h < 0.9 ? 1 : h < 2.1 ? 2 : h < 3.4 ? 3 : 4;
+    const cL = ctx.course().length, prog = cL > 0 ? clamp(G.s / cL, 0, 1) : 1, cap = S.cap || 8;
+    const room = () => (S.lvl || 0) < Math.min(cap, 1 + Math.floor(cap * prog));
+    if ((S.lvl || 0) < Math.floor(5 * prog)) S.next = Math.min(S.next, 2);
     S.next -= dt;
     if (S.next <= 0) {
       const n = S.active.filter((s) => !s.def.aura).length;
-      S.next = n < lim && startRandom(false) ? (Math.max(2.5, 8.5 - h * 1.7) + Math.max(0, 5 - G.depth) * 1.5) * rand(0.8, 1.25) : 1;
+      S.next = n < lim && room() && startRandom(false) ? (Math.max(2.5, 8.5 - h * 1.7) + Math.max(0, 5 - G.depth) * 1.5) * rand(0.8, 1.25) : 1;
     }
     S.auraNext -= dt;
     if (S.auraNext <= 0) {
       const n = S.active.filter((s) => s.def.aura).length;
-      S.auraNext = n < (h > 2.5 ? 2 : 1) && startRandom(true) ? Math.max(5, 20 - h * 4) * rand(0.8, 1.3) : 2;
+      S.auraNext = n < (h > 2.5 ? 2 : 1) && room() && startRandom(true) ? Math.max(5, 20 - h * 4) * rand(0.8, 1.3) : 2;
     }
 
     for (const s of S.active.slice()) {
@@ -570,7 +573,7 @@ export function createFever(ctx) {
     S.acc += dt; if (S.acc >= 1) { S.acc -= 1; G.score += Math.round(4 * F.mult); }
 
     S.thoughtT -= dt;
-    if (S.thoughtT <= 0) { if ((G.talkCd || 0) > 0) S.thoughtT = 2.5; else { S.thoughtT = rand(8, 14) - Math.min(4, h); const line = nextLine(); thought(line, 5); if (line.split(' ').length <= 5 && Math.random() < 0.8) say(line, { vol: 0.5, rate: 0.9, soft: true }); G.talkCd = 5; } }
+    if (S.thoughtT <= 0) { if ((G.talkCd || 0) > 0) S.thoughtT = 2.5; else { S.thoughtT = rand(8, 14) - Math.min(4, h); const line = nextLine(); thought(line, 5); if (line.split(' ').length <= 5 && Math.random() < 0.8) say(line, { vol: 0.85, rate: 0.9, soft: true }); G.talkCd = 5; } }
     if (h > 0.8) { S.flashT -= dt; if (S.flashT <= 0) { S.flashT = rand(7, 18) - Math.min(5, h * 1.5); flash(pick(FLASHES)); } }
     if (S.lie) { S.lie.t -= dt; if (S.lie.t <= 0) endLie(); }
     else if (h > 0.9) { S.lieT -= dt; if (S.lieT <= 0) { S.lieT = rand(7, 13) - Math.min(4, h); startLie(); } }

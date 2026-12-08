@@ -3,3 +3,7 @@
 .claude/
 __pycache__/
 *.pyc
+.mcp.json
+
+# Soundza recordings: fine to ship in the game, not to redistribute as standalone files
+assets/sfx/*.wav

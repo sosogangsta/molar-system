@@ -1,0 +1,4 @@
+Sound effects in this folder are from Kenney (www.kenney.nl):
+Impact Sounds, Interface Sounds and Music Jingles.
+License: Creative Commons Zero (CC0) — http://creativecommons.org/publicdomain/zero/1.0/
+File names are unchanged from the packs.

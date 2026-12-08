@@ -848,6 +848,7 @@ export function generate(depth, script, swap = false) {
     const hT = Math.min(A.cur.h, B.cur.h) - 1, L = Math.max(3, Math.ceil((Math.max(A.cur.h, B.cur.h) - hT) / 2));
     if (!piece(A, 'straight', L, 3, A.cur.h - hT) || !piece(B, 'straight', L, 3, B.cur.h - hT)) return fail();
     for (let i = e0; i < b.ents.length; i++) { const e = b.ents[i]; if (e.type === 'tooth' && !e.gold && rng() < 0.5) e.gold = true; }      // B was built first: these are all its own
+    for (let i = e0; i < b.ents.length; i++) b.ents[i].opt = true;                          // you can only take one of the two roads: nothing on either counts toward having every tooth
     // the way out
     b.cur = A.cur; b.wps = pre; b.begin(); plaza(true);
     b.wps = B.wps; b.wp(2, bc, { hw: 6 });

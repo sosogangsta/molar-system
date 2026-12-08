@@ -19,8 +19,10 @@ Three things the game does not explain at length:
   knocking a whole bank of paintings down, gives you extra marbles for about twenty seconds. They all steer with
   the same keys, everything pays double, and any still on the course at the end become gold teeth in tow. Fall
   off while a spare is still rolling and you carry on as the spare.
-- **Your ghost.** Each depth is the same course every night. Your quickest descent of each one is kept (in the
-  browser's local storage) and rolls beside you next time, with a tag saying how far ahead or behind you are.
+- **The moon's slot machine.** Bring the moon at least four fifths of a level's teeth and it wheels out a slot
+  machine. Most pulls come to nothing; a good one drops you two, three or four levels at once. Bring it every
+  single tooth and the reels show three gold teeth: five levels down. Falling off the edge costs half the teeth
+  you are towing, so it is harder than it sounds.
 - **False awakenings.** Occasionally the wake-up screen is part of the dream: the numbers are somebody else's
   and the score has not stopped. Press Space and you are back on the last bed with everything you had. Never on
   your first deaths, never twice in one run.
@@ -70,7 +72,14 @@ Public domain (CC0):
 - The machines are staffed from the menagerie: things with mouths swallow marbles into pipes, tall things have
   chutes wound round them, things on wheels pull the rafts, heavy things hang from the pendulums, and the
   paintings are the drop targets and the dominoes.
-- Music, sound effects and the voice are synthesised in the browser (Web Audio and the system speech voice).
+- Music, the continuous sounds (rolling, the floor's hum, the heartbeat) and the voice are synthesised in the
+  browser (Web Audio and the system speech voice).
+
+## Sound effects
+
+The recorded effects in `assets/sfx/` are from Kenney (https://www.kenney.nl): Impact Sounds, Interface Sounds
+and Music Jingles, all Creative Commons Zero (CC0). File names are unchanged from the packs; `sfxfx.js` runs a
+tape effect and a chorus over them as they load. `assets/sfx/manifest.json` says which file plays for what.
 
 ## Code
 
@@ -78,6 +87,7 @@ Public domain (CC0):
 - Everything else in this folder was written for this project. The marble game is `index.html` with `marble.js`
   (the game and its physics, written by hand: no physics library), `course.js` (the level generator and the surface
   the marble feels), `toys.js` (rides, moving floors, pinball furniture and the chain reactions) and `things.js`
-  (everything else on a course, and the paintings). `core.js` and `mfever.js` are generated from the planet
+  (everything else on a course, and the paintings). `terrain.js` is the floor that breathes and ripples,
+  `sound.js` and `sfxfx.js` are the sound, and `slot.js` is the moon's slot machine. `core.js` and `mfever.js` are generated from the planet
   version's `game.js` and `fever.js` by `python3 tools/mk/build.py`; change the pieces in `tools/mk/`, not the
   generated files.

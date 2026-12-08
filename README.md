@@ -1,33 +1,50 @@
 # MOLAR SYSTEM
 
-A fever-dream marble run for the browser. You are an eye in a glass jar, rolling downhill through a dream built
-like a pinball table and a chain-reaction machine. Tow the teeth you find to the moon at the bottom of each
-level before you wake up.
+**You are an eye in a jar. You are asleep. You owe the moon teeth.**
 
-## Play
+Nobody remembers agreeing to this. The jar rolls downhill. The hill is a pinball table that somebody left out in
+the sun in 1994. There is a dolphin. There is always a dolphin. The floor is breathing and you have been asked,
+politely, not to mention it.
 
-The game has to be served over http; opening `index.html` straight from disk will not load it.
+Collect the teeth. They will follow you. Do not ask whose they are. Take them to the moon at the bottom, who
+wears a nightcap, has lips, and is hungry in a way that is frankly none of your business. He will eat the teeth,
+then he will eat you, and you will wake up one floor further down, which is not the same thing as waking up.
+
+**▶ Play it: https://sosogangsta.github.io/molar-system/**
+
+## Things that are true
+
+- **You are running out of sleep.** It is the bar at the top. When it is gone you wake up, and then you have to
+  go to work. Teeth, night lights and going much too fast put some back.
+- **The teeth are loyal but stupid.** Get hit and they scatter. Fall off the edge and half of them simply leave.
+  They do not write.
+- **The moon has a slot machine.** Bring him nearly every tooth on the floor and he wheels it out. Mostly it
+  pays nothing and he keeps your teeth anyway. Three neon tears: four floors down. Bring him *every single
+  tooth* and the reels come up gold and he says, in a voice like a fridge falling down a lift shaft, that he has
+  eaten the stairs. Five floors down.
+- **You have a fever.** It gets worse the deeper you go. Between five and ten symptoms a floor: the colours turn
+  inside out, left becomes a suggestion, the floor gets waxed, you have an audience. This is normal. Drink water.
+- **Sometimes you have too many eyes.** Enjoy it. It does not last.
+- **Sometimes you wake up and you have not woken up.** Check the numbers. If they are somebody else's, press
+  Space.
+- **A robot is talking to you.** It is trying to help. It is not good at it.
+
+## Keys
+
+Arrow keys or W A S D to roll · Space to hop · C camera · J dream journal · M mute · V voices · P pause.
+
+There are 621 pages in the dream journal. You will not remember most of them. That is how you know they are yours.
+
+## Play it on your own computer
+
+It has to be served over http; opening `index.html` straight from disk will not load it.
 
 - macOS: double-click `play.command`.
 - Anywhere with Python 3: run `python3 serve.py` in this folder and open http://localhost:8125.
 
-Nothing to install or build: three.js is vendored in `vendor/`.
+Nothing to install, nothing to build. three.js is in `vendor/`. The physics were written by hand, at night.
 
-## Keys
+## Who is responsible
 
-Arrow keys or W A S D roll · Space hop · C camera · J dream journal · M mute · V voices · P pause.
-
-## How it goes
-
-- **Sleep** is your timer. It drains as you roll; teeth fed to the moon, night lights and going fast give it back.
-- **Teeth** follow you in a chain. Getting hit scatters some; falling off the edge loses half of them.
-- **The moon** eats the chain at the bottom of each level and swallows you down to the next one.
-- **The slot machine** comes out if you bring the moon at least four fifths of a level's teeth. Every single
-  tooth is the jackpot: five levels down in one go.
-- **Fever** rises the deeper you get, and brings symptoms with it: the floor breathes, the colours turn, the
-  controls lie. Each level has between five and ten of them.
-
-## Credits and licences
-
-Third-party models, sounds and code, and how the rest was made, are listed in [CREDITS.md](CREDITS.md).
-No licence has been chosen yet for the game's own code and artwork.
+Third-party models, sounds and code, and how everything else was made, are in [CREDITS.md](CREDITS.md).
+No licence has been chosen yet for the game's own code and artwork. The moon does not recognise licences.

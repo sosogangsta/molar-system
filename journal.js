@@ -11,7 +11,7 @@ export function buildJournal(ctx) {
   const pad = (i) => String(i).padStart(4, '0');
   const thumb = (i) => DIR + 'th/j_' + pad(i) + '.jpg';
   const mid = (i) => DIR + '1k/j_' + pad(i) + '.jpg';
-  const full = (i) => DIR + '2k/j_' + pad(i) + '.jpg';
+  const full = (i) => DIR + 'full/j_' + pad(i) + '.jpg';      // 1600 px copies; the 2048 px originals stay on disk, out of the repo
 
   let pages = [];                 // [{ i, t }]
   const have = new Set();

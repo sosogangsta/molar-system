@@ -7,3 +7,7 @@ __pycache__/
 
 # Soundza recordings: fine to ship in the game, not to redistribute as standalone files
 assets/sfx/*.wav
+
+# full-size originals: kept on disk, too big to publish (the game loads the smaller copies)
+assets/journal/2k/
+assets/gfx/*/2k/

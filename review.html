@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MOLAR SYSTEM · review sheet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink: #0d0221; --pink: #ff2e97; --teal: #1ef2e3; --gold: #ffb01f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #150a2e; color: #fff; font: 14px/1.4 -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: #0d0221; border-bottom: 2px solid var(--pink); padding: 10px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  header h1 { font-size: 17px; margin: 0 8px 0 0; font-style: italic; letter-spacing: .04em; }
+  button { font: 600 12px/1 inherit; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); background: var(--teal); border: 0; padding: 8px 12px; cursor: pointer; border-radius: 2px; }
+  button:hover { background: #fff; } button:disabled { opacity: .4; cursor: default; }
+  button.alt { background: var(--gold); } button.quiet { background: #3a2a66; color: #fff; }
+  #status { flex: 1; min-width: 200px; color: #cfc3ff; font-size: 12px; }
+  #filter { display: flex; gap: 6px; }
+  #filter button.on { background: var(--pink); color: #fff; }
+  main { padding: 6px 18px 80px; }
+  section h2 { font-size: 15px; margin: 26px 0 4px; display: flex; align-items: center; gap: 12px; letter-spacing: .1em; text-transform: uppercase; }
+  section h2 small { font-weight: 400; color: #a99be0; letter-spacing: 0; text-transform: none; }
+  section p { margin: 0 0 10px; color: #a99be0; font-size: 12px; max-width: 900px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .tile { background: #23124a; border: 2px solid transparent; border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; }
+  .tile img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #0d0221; cursor: zoom-in; }
+  .tile .empty { aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; color: #6c5ca8; font-size: 12px; background: #0d0221; padding: 8px; text-align: center; }
+  .tile .cap { padding: 7px 9px 4px; font-weight: 600; font-size: 12px; letter-spacing: .04em; }
+  .tile .sub { padding: 0 9px 6px; font-size: 11px; color: #b7abe6; min-height: 1.2em; }
+  .tile .row { display: flex; gap: 6px; padding: 0 8px 8px; }
+  .tile .row button { padding: 6px 8px; font-size: 11px; }
+  .tile .row button.ok { background: #3a2a66; color: #fff; } .tile .row button.bad { background: #3a2a66; color: #fff; }
+  .tile.isok { border-color: var(--teal); } .tile.isok .row button.ok { background: var(--teal); color: var(--ink); }
+  .tile.isbad { border-color: var(--pink); } .tile.isbad .row button.bad { background: var(--pink); }
+  .tile input { flex: 1; min-width: 0; background: #150a2e; border: 1px solid #4a3a80; color: #fff; font: 12px inherit; padding: 5px 7px; border-radius: 2px; }
+  .tile.err .empty { color: var(--gold); }
+  body.onlybad .tile:not(.isbad), body.onlyun .tile.isok, body.onlyun .tile.isbad { display: none; }
+  #stage { position: fixed; right: 12px; bottom: 12px; width: 384px; height: 240px; border: 2px solid var(--pink); background: #000; z-index: 6; box-shadow: 0 8px 30px rgba(0,0,0,.6); }
+  #stage iframe { width: 960px; height: 600px; border: 0; transform: scale(.4); transform-origin: 0 0; pointer-events: none; }
+  #stage.hidden { display: none; }
+  #zoom { position: fixed; inset: 0; z-index: 9; background: rgba(13,2,33,.92); display: none; align-items: center; justify-content: center; cursor: zoom-out; }
+  #zoom.on { display: flex; } #zoom img { max-width: 96vw; max-height: 92vh; box-shadow: 0 20px 60px #000; }
+  #out { position: fixed; left: 50%; top: 12%; transform: translateX(-50%); z-index: 10; width: min(720px, 92vw); background: #0d0221; border: 2px solid var(--teal); padding: 14px; display: none; }
+  #out.on { display: block; } #out textarea { width: 100%; height: 46vh; background: #150a2e; color: #fff; border: 1px solid #4a3a80; font: 12px/1.4 ui-monospace, Menlo, monospace; padding: 8px; }
+  #out div { display: flex; gap: 8px; margin-top: 8px; justify-content: flex-end; }
+</style>
+</head>
+<body>
+<header>
+  <h1>MOLAR SYSTEM · review sheet</h1>
+  <button id="shootAll">Shoot everything</button>
+  <button id="stop" class="quiet" disabled>Stop</button>
+  <div id="filter"><button data-f="" class="quiet on">All</button><button data-f="onlyun" class="quiet">Unmarked</button><button data-f="onlybad" class="quiet">Bad only</button></div>
+  <button id="export" class="alt">Copy my notes</button>
+  <div id="status">Loading the game…</div>
+</header>
+<main id="main"></main>
+<div id="stage"><iframe id="game" src="./index.html?review=1" title="the game, being staged"></iframe></div>
+<div id="zoom"><img alt=""></div>
+<div id="out"><textarea readonly></textarea><div><button id="outCopy">Copy</button><button id="outClose" class="quiet">Close</button></div></div>
+<script type="module" src="./tools/review.js"></script>
+</body>
+</html>

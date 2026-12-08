@@ -1,0 +1,322 @@
+[
+ {
+  "id": 1,
+  "file": "swatch_01.jpg",
+  "title": "LIQUID CHROME",
+  "prompt": "Register B/A: Mirror-bright liquid chrome with soft flowing ripples reflecting pink and violet. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 2,
+  "file": "swatch_02.jpg",
+  "title": "HOLOGRAPHIC FOIL",
+  "prompt": "Register B/A: Holographic rainbow foil with crinkled facets shifting pink, cyan and gold. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 3,
+  "file": "swatch_03.jpg",
+  "title": "PEARL PLASTIC",
+  "prompt": "Register B/A: Pearlescent plastic, smooth glossy surface shifting between pink, lilac and aqua. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 4,
+  "file": "swatch_04.jpg",
+  "title": "STRIPES",
+  "prompt": "Register B/A: Bold black and white stripes with crisp edges and a slight glossy sheen. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 5,
+  "file": "swatch_05.jpg",
+  "title": "CHECKERBOARD",
+  "prompt": "Register B/A: Glossy black and hot-pink checkerboard of crisp squares. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 6,
+  "file": "swatch_06.jpg",
+  "title": "NEON GRID",
+  "prompt": "Register B/A: A glowing magenta and cyan laser grid on black. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 7,
+  "file": "swatch_07.jpg",
+  "title": "GLITTER",
+  "prompt": "Register B/A: Dense chunky glitter in magenta, violet and silver, sparkling highlights. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 8,
+  "file": "swatch_08.jpg",
+  "title": "SUNSET GRADIENT",
+  "prompt": "Register B/A: Smooth airbrushed sunset gradient from violet through magenta to molten orange with fine soft grain. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 9,
+  "file": "swatch_09.jpg",
+  "title": "POOL WATER",
+  "prompt": "Register B/A: Swimming pool water with turquoise caustic light networks. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 10,
+  "file": "swatch_10.jpg",
+  "title": "PINK STUCCO",
+  "prompt": "Register B/A: Rough pink stucco plaster with subtle trowel texture. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 11,
+  "file": "swatch_11.jpg",
+  "title": "TERRAZZO",
+  "prompt": "Register B/A: Terrazzo of pastel pink, mint and lilac stone chips in cream cement. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 12,
+  "file": "swatch_12.jpg",
+  "title": "FLAMINGO FEATHERS",
+  "prompt": "Register B/A: Soft overlapping pink flamingo feathers, photographic. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 13,
+  "file": "swatch_13.jpg",
+  "title": "PALM WEAVE",
+  "prompt": "Register B/A: Woven palm-leaf mat in natural tan and dark brown fibres, tight basket weave. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 14,
+  "file": "swatch_14.jpg",
+  "title": "NEON LEOPARD",
+  "prompt": "Register B/A: Leopard print in magenta, cyan and orange rosettes on deep purple. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 15,
+  "file": "swatch_15.jpg",
+  "title": "ZEBRA",
+  "prompt": "Register B/A: Zebra stripes in black and white, organic flowing pattern. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 16,
+  "file": "swatch_16.jpg",
+  "title": "MARBLED PLASTIC",
+  "prompt": "Register B/A: Marbled swirled plastic in teal, pink and cream, glossy. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 17,
+  "file": "swatch_17.jpg",
+  "title": "WOOD GRAIN",
+  "prompt": "Register B/A: Raytraced polished wood grain in warm amber and brown with strong rings. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 18,
+  "file": "swatch_18.jpg",
+  "title": "GREEN MARBLE",
+  "prompt": "Register B/A: Polished emerald green marble with white veins. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 19,
+  "file": "swatch_19.jpg",
+  "title": "LAVA BLOBS",
+  "prompt": "Register B/A: Lava-lamp blobs, glowing orange and magenta wax in violet liquid. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 20,
+  "file": "swatch_20.jpg",
+  "title": "SPLATTER PAINT",
+  "prompt": "Register B/A: Splatter paint in hot pink, yellow, teal and violet on white. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 21,
+  "file": "swatch_21.jpg",
+  "title": "MEMPHIS CONFETTI",
+  "prompt": "Register B/A: Memphis confetti of squiggles, triangles and dots on white in bright colours. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 22,
+  "file": "swatch_22.jpg",
+  "title": "STAR FIELD",
+  "prompt": "Register B/A: Dense deep-blue star field with tiny glowing stars and faint nebula haze. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 23,
+  "file": "swatch_23.jpg",
+  "title": "BRUSHED GOLD",
+  "prompt": "Register B/A: Brushed gold metal with fine horizontal grain and soft highlights. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 24,
+  "file": "swatch_24.jpg",
+  "title": "RED JELLY",
+  "prompt": "Register B/A: Translucent glossy red jelly with glowing wobble highlights. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 25,
+  "file": "swatch_25.jpg",
+  "title": "SPRINKLE FROSTING",
+  "prompt": "Register B/A: Pink frosting piled smooth, covered with colourful sprinkles. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 26,
+  "file": "swatch_26.jpg",
+  "title": "PIZZA",
+  "prompt": "Register B/A: Pizza surface with melted cheese, pepperoni circles and herbs, bubbling and glossy. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 27,
+  "file": "swatch_27.jpg",
+  "title": "BUBBLE WRAP",
+  "prompt": "Register B/A: Clear bubble wrap packed with domes catching pink and blue light. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 28,
+  "file": "swatch_28.jpg",
+  "title": "SOAP FOAM",
+  "prompt": "Register B/A: Iridescent soap foam, tiny bubbles with rainbow sheen. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 29,
+  "file": "swatch_29.jpg",
+  "title": "VELVET",
+  "prompt": "Register B/A: Deep magenta velvet with soft pile and gentle sheen. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 30,
+  "file": "swatch_30.jpg",
+  "title": "DENIM",
+  "prompt": "Register B/A: Faded blue denim twill weave with white threads. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 31,
+  "file": "swatch_31.jpg",
+  "title": "SNAKESKIN",
+  "prompt": "Register B/A: Snakeskin diamond scales in teal and magenta, glossy. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 32,
+  "file": "swatch_32.jpg",
+  "title": "ALLIGATOR HIDE",
+  "prompt": "Register E: Hyper-detailed airbrush armoured alligator hide with deep scutes in teal and violet and magenta rim light, rendered obsessively. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 33,
+  "file": "swatch_33.jpg",
+  "title": "GORILLA FUR",
+  "prompt": "Register E: Hyper-detailed airbrush coarse black-blue gorilla fur with individual hairs and magenta rim light, rendered obsessively. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 34,
+  "file": "swatch_34.jpg",
+  "title": "POLAR BEAR FUR",
+  "prompt": "Register E: Hyper-detailed airbrush thick white polar-bear fur, individual hairs with pale blue and pink shadows, rendered obsessively. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 35,
+  "file": "swatch_35.jpg",
+  "title": "EAGLE FEATHERS",
+  "prompt": "Register E: Hyper-detailed airbrush overlapping eagle feathers in chestnut and gold with every barb rendered, rendered obsessively. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 36,
+  "file": "swatch_36.jpg",
+  "title": "SHARK SKIN",
+  "prompt": "Register E: Hyper-detailed airbrush grey-blue shark skin of tiny dermal denticles with wet glints, airbrushed, rendered obsessively. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": false
+ },
+ {
+  "id": 37,
+  "file": "swatch_37.jpg",
+  "title": "FANGS",
+  "prompt": "Register E: Hyper-detailed airbrush densely packed rows of ivory fangs over pink gums, rendered obsessively. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 38,
+  "file": "swatch_38.jpg",
+  "title": "CLAWS",
+  "prompt": "Register E: Hyper-detailed airbrush tightly packed glossy dark curved claws, each with hard highlights, rendered obsessively. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 39,
+  "file": "swatch_39.jpg",
+  "title": "IGUANA SCALES",
+  "prompt": "Register E: Hyper-detailed airbrush iguana scales in teal and orange with spiky ridges, rendered obsessively. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ },
+ {
+  "id": 40,
+  "file": "swatch_40.jpg",
+  "title": "MOSS",
+  "prompt": "Register B/A: Soft deep-teal moss carpet with tiny sparkling dew drops. A full-frame flat-on macro close-up of this one material only, evenly lit, filling the frame edge to edge, no objects, no borders, no vignette, no perspective. Early-1990s airbrushed or raytraced rendering, glossy and vivid. No text, no letters, no logos, no watermark.",
+  "aspect": "1:1",
+  "ok": true
+ }
+]

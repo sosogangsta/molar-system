@@ -1,0 +1,600 @@
+[
+ {
+  "id": 1,
+  "file": "cut_001.jpg",
+  "title": "BLACK PALM, NO COMMENT",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "A single tall black palm-tree silhouette, solid jet black trunk and drooping fronds, photographic Miami sunset register D but rendered as a crisp pure-black cut-out shape, slight curve to the trunk, standing on a tiny sand mound. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 2,
+  "file": "cut_002.jpg",
+  "title": "TWO PALMS, ONE ROOT",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "Two black palm-tree silhouettes leaning apart from a shared trunk base, solid black fronds with sharp tips, crisp silhouette look of a 90s binder cover photograph, standing on a small mound of sand. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 3,
+  "file": "cut_003.jpg",
+  "title": "THREE PALMS IN A HUDDLE",
+  "kind": "stand",
+  "aspect": "1:1",
+  "prompt": "A cluster of three black palm-tree silhouettes of different heights growing from one patch of sand, heavy drooping black fronds, photographic silhouette style, jet black with no inner detail. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 4,
+  "file": "cut_004.jpg",
+  "title": "PALM IN A STIFF BREEZE",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "A windswept black palm-tree silhouette bending hard to one side with all fronds streaming the same way, pure black cut-out, tapered ringed trunk, standing on a patch of pale sand. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 5,
+  "file": "cut_005.jpg",
+  "title": "COCONUT PALM, HEAVY",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "A fat-crowned coconut palm as a solid black silhouette with a dense cluster of coconuts under the fronds, short thick trunk, crisp photographic silhouette register D, on a small sand mound. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 6,
+  "file": "cut_006.jpg",
+  "title": "SKINNY PALM",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "An extremely tall, thin black palm-tree silhouette with a small tuft of fronds at the very top, razor-sharp pure black shape, tiny sand base. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 7,
+  "file": "cut_007.jpg",
+  "title": "PALM WITH TOOTH FRUIT",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "A black palm-tree silhouette whose crown carries a bunch of white porcelain molars hanging where the coconuts should be, black trunk and fronds, airbrushed highlights on the teeth only, standing on sand. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 8,
+  "file": "cut_008.jpg",
+  "title": "ROYAL PALM, LOW AND WIDE",
+  "kind": "stand",
+  "aspect": "4:3",
+  "prompt": "A wide-spreading black royal palm silhouette with a smooth straight trunk and a huge flat umbrella of black fronds, crisp pure black cut-out, standing on a small sand mound. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 9,
+  "file": "cut_009.jpg",
+  "title": "PALM STRUNG WITH LIGHTS",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "A black palm-tree silhouette wrapped from base to crown in a spiral string of glowing magenta, cyan and orange bulbs, black fronds, photographic dusk look, standing on sand. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 10,
+  "file": "cut_010.jpg",
+  "title": "ONE-LEGGED FLAMINGO",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "A pink flamingo standing on one leg with its neck in a perfect S curve, photoreal feathers with airbrushed sunset glow, glossy early-90s finish, standing on a small patch of wet sand. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 11,
+  "file": "cut_011.jpg",
+  "title": "FLAMINGO LUNGES, CLUTCHING TOOTH",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "Register E extreme airbrushed animal mayhem: a huge bug-eyed pink flamingo lunging straight at the viewer with violent fisheye foreshortening, beak wide open clutching a giant white molar, obsessively detailed feathers and claws, motion streaks and flying sand, sunset rim light. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "register": "E",
+  "ok": true
+ },
+ {
+  "id": 12,
+  "file": "cut_012.jpg",
+  "title": "ALARM CLOCK, WALKING",
+  "kind": "stand",
+  "aspect": "1:1",
+  "prompt": "A chrome twin-bell alarm clock walking on two skinny human legs in white sneakers, early-90s raytraced CGI register B, hard specular highlights reflecting pink and purple sunset, blank face with no numerals. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 13,
+  "file": "cut_013.jpg",
+  "title": "GORILLA CRUSHES THE ALARM",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "Register E extreme airbrushed animal mayhem: a huge ferocious gorilla leaning toward the viewer in violent fisheye foreshortening, one enormous fist crushing a pink alarm clock with skinny legs that kicks helplessly, obsessively detailed fur and knuckles, bared teeth, cyan and magenta rim light. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "register": "E",
+  "ok": true
+ },
+ {
+  "id": 14,
+  "file": "cut_014.jpg",
+  "title": "HOTEL OF NO VACANCY",
+  "kind": "stand",
+  "aspect": "4:3",
+  "prompt": "A pastel art-deco hotel front with curved corners, porthole windows and neon trim in teal and pink, photographic dusk lighting, flat ground line, abstract neon shapes instead of any lettering. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 15,
+  "file": "cut_015.jpg",
+  "title": "TALL HOTEL, TALLER",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "A slim stepped art-deco hotel tower with a spire and glowing windows, pastel pink and turquoise stucco, airbrushed dusk glow, sits on a thin pavement base. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 16,
+  "file": "cut_016.jpg",
+  "title": "SHARK HAS THE TELEPHONE",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "Register E extreme airbrushed animal mayhem: a gigantic blue-and-violet shark bursting upright out of the frame toward the viewer with violent fisheye foreshortening, rows of teeth bared, a red rotary telephone clamped in its jaws, obsessive scale detail, spray and flying debris, orange rim light. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "register": "E",
+  "ok": true
+ },
+ {
+  "id": 17,
+  "file": "cut_017.jpg",
+  "title": "ARMCHAIR, MEMPHIS",
+  "kind": "stand",
+  "aspect": "1:1",
+  "prompt": "An overstuffed armchair upholstered in Memphis squiggles, triangles and confetti in yellow, hot pink and teal, airbrushed register C, four stubby legs on the ground. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 18,
+  "file": "cut_018.jpg",
+  "title": "LAMP FOR SLEEPING",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "A tall chrome floor lamp with a gigantic pleated pink shade glowing from within, early-90s raytraced CGI, round weighted base on the ground. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 19,
+  "file": "cut_019.jpg",
+  "title": "DOOR, FREESTANDING",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "A tall freestanding wooden door in its frame with a brass handle and a glowing violet keyhole, no wall around it, photographic style with airbrushed sunset light spilling from the keyhole. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 20,
+  "file": "cut_020.jpg",
+  "title": "EAGLE WITH A MOLAR",
+  "kind": "stand",
+  "aspect": "1:1",
+  "prompt": "Register E extreme airbrushed animal mayhem: a ferocious bald-headed eagle diving straight at the viewer with violent fisheye foreshortening, wings spread wide, huge talons clutching a giant white molar, obsessively detailed feathers and claws, a wild yellow eye, sunset rim light. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "register": "E",
+  "ok": true
+ },
+ {
+  "id": 21,
+  "file": "cut_021.jpg",
+  "title": "PIANO, UNPLAYED",
+  "kind": "stand",
+  "aspect": "4:3",
+  "prompt": "A glossy black grand piano with its lid open, reflecting a sunset in violet and orange, airbrushed highlights, keys with no markings, standing on three polished legs. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 22,
+  "file": "cut_022.jpg",
+  "title": "POLAR BEAR ON THE LINE",
+  "kind": "stand",
+  "aspect": "4:3",
+  "prompt": "Register E extreme airbrushed animal mayhem: a huge polar bear charging at the viewer in violent fisheye foreshortening with a cream telephone handset gripped in its open mouth, obsessively detailed fur and claws, icy blue and magenta rim light, flying snow. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "register": "E",
+  "ok": true
+ },
+ {
+  "id": 23,
+  "file": "cut_023.jpg",
+  "title": "ALLIGATOR LEAVES THE BATH",
+  "kind": "stand",
+  "aspect": "4:3",
+  "prompt": "Register E extreme airbrushed animal mayhem: a huge teal-and-purple scaled alligator bursting out of a white clawfoot bathtub in violent fisheye foreshortening, jaws wide, chasing an eyeball in a glass ball, flying water and debris, obsessive scale and tooth detail, orange rim light. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "register": "E",
+  "ok": true
+ },
+ {
+  "id": 24,
+  "file": "cut_024.jpg",
+  "title": "STATUE WITH A MOON",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "A classical marble statue of a robed figure on a plinth whose head is replaced by a glowing cratered full moon, airbrushed register A glow, whole statue and plinth standing on the ground. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 25,
+  "file": "cut_025.jpg",
+  "title": "MAN OF THE HOUR",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "An invented airbrushed figure in a sharp lilac suit standing upright with a big round clock face where the head should be, no numerals on the clock, glossy early-90s finish, shoes on the ground. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 26,
+  "file": "cut_026.jpg",
+  "title": "FISHBOWL EXECUTIVE",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "A figure in a teal double-breasted suit standing with a round glass fishbowl for a head holding one orange goldfish, airbrushed glossy style, polished shoes on the ground. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 27,
+  "file": "cut_027.jpg",
+  "title": "TELEVISION DAD",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "An invented figure in a pink bathrobe standing with a chunky old television for a head showing a sunset test pattern with palm silhouettes, airbrushed register C, slippers on the ground. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 28,
+  "file": "cut_028.jpg",
+  "title": "THE NIGHT HORSE",
+  "kind": "stand",
+  "aspect": "4:3",
+  "prompt": "A black horse with a mane of neon magenta and cyan light mid-gallop, glossy airbrushed highlights, all four hooves near the bottom margin. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 29,
+  "file": "cut_029.jpg",
+  "title": "MOLAR, MONUMENTAL",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "A giant chrome molar with two roots standing upright like a monument, early-90s raytraced CGI register B, mirror reflections of a magenta and orange sunset sky, roots on the ground. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 30,
+  "file": "cut_030.jpg",
+  "title": "SHARK BITES A MOLAR",
+  "kind": "stand",
+  "aspect": "4:3",
+  "prompt": "Register E extreme airbrushed animal mayhem: a grotesque grinning magenta-and-blue shark lunging toward the viewer in violent fisheye foreshortening, biting down on a huge white molar, bulging eyes, rows of teeth, spray and motion streaks. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "register": "E",
+  "ok": true
+ },
+ {
+  "id": 31,
+  "file": "cut_031.jpg",
+  "title": "HAND FROM A CUFF",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "A pale hand in a charcoal suit sleeve with a white shirt cuff and cufflink rising straight up from the ground with fingers spread, airbrushed realistic finish, sleeve base on the ground. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 32,
+  "file": "cut_032.jpg",
+  "title": "SPEARED CONE",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "A black-and-white striped cone speared through its tip by a thin glowing magenta rod, early-90s raytraced CGI register B, hard specular highlights, base on the ground. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 33,
+  "file": "cut_033.jpg",
+  "title": "CHROME PYRAMID",
+  "kind": "stand",
+  "aspect": "1:1",
+  "prompt": "A mirror-chrome pyramid reflecting a sunset sky and a checkerboard plane, early-90s raytraced CGI, sharp edges and a lens flare at the tip, base on the ground. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 34,
+  "file": "cut_034.jpg",
+  "title": "NEON SIGN, NO WORDS",
+  "kind": "stand",
+  "aspect": "4:3",
+  "prompt": "A freestanding neon sign on two thin posts made of abstract glowing shapes: a lightning bolt, a crescent and a squiggle in hot pink, cyan and orange, glossy, posts reach the ground. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 35,
+  "file": "cut_035.jpg",
+  "title": "UMBRELLA IN THE SAND",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "A striped beach umbrella in violet and orange planted in a mound of sand, canopy tilted, photographic style with airbrushed dusk glow. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 36,
+  "file": "cut_036.jpg",
+  "title": "IGUANA, VERY CLOSE",
+  "kind": "stand",
+  "aspect": "1:1",
+  "prompt": "Register E extreme airbrushed animal mayhem: a huge bug-eyed iguana with violet and orange scales lunging at the viewer in violent fisheye foreshortening, long claws spread, an alarm clock gripped in its open mouth, obsessively detailed scales and spikes, sunset rim light. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "register": "E",
+  "ok": true
+ },
+ {
+  "id": 37,
+  "file": "cut_037.jpg",
+  "title": "CUBE ON A PLINTH",
+  "kind": "stand",
+  "aspect": "1:1",
+  "prompt": "A glossy magenta cube balanced on a marble plinth with a white-and-black checker top, early-90s raytraced CGI, hard highlights, plinth on the ground. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 38,
+  "file": "cut_038.jpg",
+  "title": "GRANDFATHER CLOCK, AWAKE",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "A tall wooden grandfather clock with a pendulum, a blank round face with plain hands and no numerals, glossy airbrushed finish with sunset reflections, feet on the ground. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 39,
+  "file": "cut_039.jpg",
+  "title": "BEAR WITH A PILLOW",
+  "kind": "stand",
+  "aspect": "4:3",
+  "prompt": "Register E extreme airbrushed animal mayhem: an enormous grizzly bear bursting toward the viewer in violent fisheye foreshortening, roaring, clutching a violet pillow in its claws, obsessively detailed fur and teeth, magenta rim light, flying feathers. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "register": "E",
+  "ok": true
+ },
+ {
+  "id": 40,
+  "file": "cut_040.jpg",
+  "title": "GATOR AND THE EYEBALL",
+  "kind": "stand",
+  "aspect": "4:3",
+  "prompt": "Register E extreme airbrushed animal mayhem: a bug-eyed alligator with blue-and-pink scales sprinting at the viewer in violent fisheye foreshortening, jaws open around a floating eyeball in a glass sphere of liquid, obsessive scale detail, motion streaks, flying debris. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "register": "E",
+  "ok": true
+ },
+ {
+  "id": 41,
+  "file": "cut_041.jpg",
+  "title": "TRAFFIC LIGHT, WATCHING",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "A tall traffic light on a pole with three round lights that are open eyes looking sideways, magenta, amber and cyan glow, airbrushed glossy, pole base on the ground. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 42,
+  "file": "cut_042.jpg",
+  "title": "OTTER, BUG-EYED, HOLDING TOOTH",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "Register E extreme airbrushed animal mayhem: a wild bug-eyed sea otter lunging at the viewer in violent fisheye foreshortening, showing needle teeth and clutching a white molar to its chest, obsessively detailed wet fur and claws, rim light. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "register": "E",
+  "ok": true
+ },
+ {
+  "id": 43,
+  "file": "cut_043.jpg",
+  "title": "DOLPHIN FOUNTAIN",
+  "kind": "stand",
+  "aspect": "1:1",
+  "prompt": "A tiered marble fountain topped with a leaping dolphin spraying turquoise water, airbrushed glow, basin on the ground. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 44,
+  "file": "cut_044.jpg",
+  "title": "EAGLE, ALARM CLOCK, DIVE",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "Register E extreme airbrushed animal mayhem: a screaming eagle in a steep dive toward the viewer in violent fisheye foreshortening, talons gripping a ringing twin-bell alarm clock, obsessively detailed feathers, orange and violet sunset rim light. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "register": "E",
+  "ok": true
+ },
+ {
+  "id": 45,
+  "file": "cut_045.jpg",
+  "title": "GORILLA, MAILBOX, TROUBLE",
+  "kind": "stand",
+  "aspect": "3:4",
+  "prompt": "Register E extreme airbrushed animal mayhem: a huge gorilla leaning toward the viewer in violent fisheye foreshortening, ripping a blue post-box out of the ground with a roaring open mouth, obsessively detailed fur and teeth, cyan and magenta rim light. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "register": "E",
+  "ok": true
+ },
+ {
+  "id": 46,
+  "file": "cut_046.jpg",
+  "title": "SUN IN STRIPES",
+  "kind": "float",
+  "aspect": "1:1",
+  "prompt": "A striped sunset sun disc in bands of yellow, orange, magenta and violet with slits between the bands, airbrushed register A glow. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 47,
+  "file": "cut_047.jpg",
+  "title": "RINGED PLANET, SMALL",
+  "kind": "float",
+  "aspect": "4:3",
+  "prompt": "A pearly lilac ringed planet with marbled bands tilted at an angle, airbrushed cosmic style with a crisp rim light and a soft glow. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 48,
+  "file": "cut_048.jpg",
+  "title": "MOON WITH MOLARS",
+  "kind": "float",
+  "aspect": "1:1",
+  "prompt": "A hungry full moon whose lower half is a row of big white molars in a wide grin, cratered grey-blue surface, airbrushed register A. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 49,
+  "file": "cut_049.jpg",
+  "title": "BALLOON, OVERDUE",
+  "kind": "float",
+  "aspect": "3:4",
+  "prompt": "A hot-air balloon in swirling magenta and orange stripes with a tiny wicker basket, airbrushed glossy style. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 50,
+  "file": "cut_050.jpg",
+  "title": "EYE WITH WINGS",
+  "kind": "float",
+  "aspect": "4:3",
+  "prompt": "A single large blue eyeball with a pair of white feathered wings, airbrushed glossy finish with a crisp highlight on the iris. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 51,
+  "file": "cut_051.jpg",
+  "title": "DOLPHIN, LEAPING",
+  "kind": "float",
+  "aspect": "4:3",
+  "prompt": "A dolphin arcing mid-leap in electric blue and violet with a glowing rim light and water droplets, airbrushed register A. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 52,
+  "file": "cut_052.jpg",
+  "title": "ANGELFISH",
+  "kind": "float",
+  "aspect": "3:4",
+  "prompt": "A tall tropical angelfish with long trailing fins in orange, magenta and electric blue stripes, airbrushed glossy highlights. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 53,
+  "file": "cut_053.jpg",
+  "title": "CHROME SPHERE",
+  "kind": "float",
+  "aspect": "1:1",
+  "prompt": "A perfect mirror-chrome sphere reflecting a magenta and orange sunset and a checkerboard plane, early-90s raytraced CGI, bright specular highlight. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 54,
+  "file": "cut_054.jpg",
+  "title": "COMPACT DISC, FREE",
+  "kind": "float",
+  "aspect": "1:1",
+  "prompt": "An iridescent compact disc with a rainbow shimmer and a small centre hole, glossy early-90s render with a lens flare. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 55,
+  "file": "cut_055.jpg",
+  "title": "KEY TO NOTHING",
+  "kind": "float",
+  "aspect": "3:4",
+  "prompt": "A huge ornate brass key with a heart-shaped bow set with a violet gem, glossy airbrushed highlights. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 56,
+  "file": "cut_056.jpg",
+  "title": "CHROME MASK",
+  "kind": "face",
+  "aspect": "1:1",
+  "prompt": "A floating chrome face mask with smooth blank eye holes and a too-small mouth, mirror reflections of pink and purple sunset, raytraced CGI. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 57,
+  "file": "cut_057.jpg",
+  "title": "EYE FOR A MOUTH",
+  "kind": "face",
+  "aspect": "1:1",
+  "prompt": "A smooth porcelain face with two closed eyelids and a single large open eye where the mouth should be, airbrushed glossy finish. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 58,
+  "file": "cut_058.jpg",
+  "title": "CLOCK FOR A FACE",
+  "kind": "face",
+  "aspect": "1:1",
+  "prompt": "A smooth mannequin head whose entire face is a round clock dial with no numerals and hands pointing at the viewer, airbrushed finish. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 59,
+  "file": "cut_059.jpg",
+  "title": "SUNSET SUNGLASSES",
+  "kind": "face",
+  "aspect": "4:3",
+  "prompt": "A floating face of wraparound visor sunglasses with a nose and lips and no other features, the lenses reflecting a violet and orange sunset with black palm silhouettes, airbrushed register C. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 60,
+  "file": "cut_060.jpg",
+  "title": "THREE MOUTHS",
+  "kind": "face",
+  "aspect": "1:1",
+  "prompt": "A smooth white porcelain mask with no eyes and three small pursed mouths stacked on top of each other, glossy airbrushed finish. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 61,
+  "file": "cut_061.jpg",
+  "title": "MARBLE HEAD, MOLAR EYES",
+  "kind": "face",
+  "aspect": "1:1",
+  "prompt": "A classical marble statue head with two white molars set in the eye sockets and a keyhole for a mouth, airbrushed glow. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 62,
+  "file": "cut_062.jpg",
+  "title": "STATIC FACE",
+  "kind": "face",
+  "aspect": "1:1",
+  "prompt": "A mannequin head with a TV static pattern for a face and a single painted pink lip on the forehead, glossy airbrushed finish. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 63,
+  "file": "cut_063.jpg",
+  "title": "FEATHER MASK",
+  "kind": "face",
+  "aspect": "1:1",
+  "prompt": "A face mask made from pink flamingo feathers with one glossy blue eye in the centre and nothing else, airbrushed finish. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 64,
+  "file": "cut_064.jpg",
+  "title": "MELTING GOLD MASK",
+  "kind": "face",
+  "aspect": "1:1",
+  "prompt": "A smiling golden mask whose lower half is melting and dripping molten gold, mirror-polished raytraced CGI with warm pink reflections. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ },
+ {
+  "id": 65,
+  "file": "cut_065.jpg",
+  "title": "SHELL FACE",
+  "kind": "face",
+  "aspect": "1:1",
+  "prompt": "A pearly conch shell shaped like a face with a keyhole for a mouth and two tiny round portholes for eyes, airbrushed iridescent finish. Isolated single subject centred on a perfectly flat, uniform, pure bright chroma-key green exactly RGB 0,255,0 (#00FF00) lit evenly at full brightness, never dark or olive green background with no shadow, no gradient, no texture, no floor and no reflections. A clean thin white sticker-style outline runs all the way round the subject, which sits fully inside the frame with a generous margin. The subject itself contains no green at all. No text, no letters, no logos, no watermark.",
+  "ok": true
+ }
+]

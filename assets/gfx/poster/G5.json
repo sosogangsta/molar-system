@@ -1,0 +1,137 @@
+[
+ {
+  "id": 16,
+  "file": "poster_16.jpg",
+  "title": "BOTTLED SLEEP, BY THE LITRE",
+  "aspect": "3:4",
+  "prompt": "A full-bleed early-90s airbrushed advertisement poster, glossy and high-contrast, readable at a glance. A tall blue glass bottle of glowing indigo liquid with a crescent moon stopper and drifting z-shaped sparkles, on a violet night gradient, with a bold block of illegible pseudo-lettering across the top. Poster composition fills the whole frame. Any lettering is illegible abstract pseudo-lettering only. No text, no readable words, no logos, no watermark.",
+  "ok": true,
+  "note": "first 8 cutouts (066,070,073,096,097,101,121,124) used the original longer chroma-key suffix; later prompts used tightened/shortened suffix; register E prompts were revised after the art-direction update; plan prompts for later ones are the longer pre-shortening text"
+ },
+ {
+  "id": 17,
+  "file": "poster_17.jpg",
+  "title": "SPARE TEETH, TAKE TWO",
+  "aspect": "3:4",
+  "prompt": "A full-bleed early-90s airbrushed advertisement poster, high-contrast, readable at a glance. A bald eagle swooping at the viewer clutching a giant white molar in its talons over a hot pink and sunny yellow sunset sky, with a bold block of illegible pseudo-lettering. Register E: extreme airbrushed animal mayhem, hyper-detailed 90s airbrush, violent fisheye foreshortening, grotesque expressions, obsessive claws and teeth. No sports motifs. Poster fills the whole frame. Any lettering is illegible abstract pseudo-lettering only. No text, no readable words, no logos, no watermark.",
+  "ok": true,
+  "note": "first 8 cutouts (066,070,073,096,097,101,121,124) used the original longer chroma-key suffix; later prompts used tightened/shortened suffix; register E prompts were revised after the art-direction update; plan prompts for later ones are the longer pre-shortening text"
+ },
+ {
+  "id": 18,
+  "file": "poster_18.jpg",
+  "title": "MOON POLISH, NOW WITH SHINE",
+  "aspect": "3:4",
+  "prompt": "A full-bleed early-90s airbrushed advertisement poster, glossy and high-contrast, readable at a glance. A hand in a pin-striped cuff polishing a huge glowing moon with a cloth, orange and magenta sunset background, bold blocks of illegible lettering. Poster composition fills the whole frame. Any lettering is illegible abstract pseudo-lettering only. No text, no readable words, no logos, no watermark.",
+  "ok": true,
+  "note": "first 8 cutouts (066,070,073,096,097,101,121,124) used the original longer chroma-key suffix; later prompts used tightened/shortened suffix; register E prompts were revised after the art-direction update; plan prompts for later ones are the longer pre-shortening text"
+ },
+ {
+  "id": 19,
+  "file": "poster_19.jpg",
+  "title": "REPLACEMENT EYES, WHILE YOU WAIT",
+  "aspect": "3:4",
+  "prompt": "A full-bleed early-90s airbrushed advertisement poster, glossy and high-contrast, readable at a glance. A wall of glass eyes in jars in a rainbow of iris colours, teal and magenta background, illegible logo-like shapes. Poster composition fills the whole frame. Any lettering is illegible abstract pseudo-lettering only. No text, no readable words, no logos, no watermark.",
+  "ok": true,
+  "note": "first 8 cutouts (066,070,073,096,097,101,121,124) used the original longer chroma-key suffix; later prompts used tightened/shortened suffix; register E prompts were revised after the art-direction update; plan prompts for later ones are the longer pre-shortening text"
+ },
+ {
+  "id": 20,
+  "file": "poster_20.jpg",
+  "title": "A HOLIDAY INSIDE A CLOCK",
+  "aspect": "3:4",
+  "prompt": "A full-bleed early-90s airbrushed advertisement poster, glossy and high-contrast, readable at a glance. A tropical beach scene with palms and a pool seen inside the open case of a giant alarm clock, airbrushed saturated sunset colours, illegible pseudo-lettering. Poster composition fills the whole frame. Any lettering is illegible abstract pseudo-lettering only. No text, no readable words, no logos, no watermark.",
+  "ok": true,
+  "note": "first 8 cutouts (066,070,073,096,097,101,121,124) used the original longer chroma-key suffix; later prompts used tightened/shortened suffix; register E prompts were revised after the art-direction update; plan prompts for later ones are the longer pre-shortening text"
+ },
+ {
+  "id": 21,
+  "file": "poster_21.jpg",
+  "title": "SUNSETS BY THE LITRE",
+  "aspect": "3:4",
+  "prompt": "A full-bleed early-90s airbrushed advertisement poster, glossy and high-contrast, readable at a glance. A petrol-pump-like dispenser pouring molten orange and magenta sky into a glass jug, with a black palm silhouette behind, photographic dusk, illegible lettering. Poster composition fills the whole frame. Any lettering is illegible abstract pseudo-lettering only. No text, no readable words, no logos, no watermark.",
+  "ok": true,
+  "note": "first 8 cutouts (066,070,073,096,097,101,121,124) used the original longer chroma-key suffix; later prompts used tightened/shortened suffix; register E prompts were revised after the art-direction update; plan prompts for later ones are the longer pre-shortening text"
+ },
+ {
+  "id": 22,
+  "file": "poster_22.jpg",
+  "title": "WARNING: DOORS MAY LEAN",
+  "aspect": "3:4",
+  "prompt": "A full-bleed early-90s airbrushed advertisement poster, high-contrast, readable at a glance. A public-information warning poster: a huge alligator lunging straight out of a leaning turquoise door at the viewer with jaws wide, yellow and black hazard stripes frame, illegible lettering. Register E: extreme airbrushed animal mayhem, hyper-detailed 90s airbrush, violent fisheye foreshortening, grotesque expressions, obsessive claws and teeth. No sports motifs. Poster fills the whole frame. Any lettering is illegible abstract pseudo-lettering only. No text, no readable words, no logos, no watermark.",
+  "ok": true,
+  "note": "first 8 cutouts (066,070,073,096,097,101,121,124) used the original longer chroma-key suffix; later prompts used tightened/shortened suffix; register E prompts were revised after the art-direction update; plan prompts for later ones are the longer pre-shortening text"
+ },
+ {
+  "id": 23,
+  "file": "poster_23.jpg",
+  "title": "TUESDAYS, NOW IN BLUE",
+  "aspect": "3:4",
+  "prompt": "A full-bleed early-90s airbrushed advertisement poster, glossy and high-contrast, readable at a glance. A cheerful ad with a calendar page made of blue waves and a smiling dolphin leaping out, airbrushed aqua and violet, illegible lettering. Poster composition fills the whole frame. Any lettering is illegible abstract pseudo-lettering only. No text, no readable words, no logos, no watermark.",
+  "ok": true,
+  "note": "first 8 cutouts (066,070,073,096,097,101,121,124) used the original longer chroma-key suffix; later prompts used tightened/shortened suffix; register E prompts were revised after the art-direction update; plan prompts for later ones are the longer pre-shortening text"
+ },
+ {
+  "id": 24,
+  "file": "poster_24.jpg",
+  "title": "DENTURE DISCO, LATE",
+  "aspect": "3:4",
+  "prompt": "A full-bleed early-90s airbrushed advertisement poster, glossy and high-contrast, readable at a glance. A glowing disco ball made of tiny molars over a neon laser-grid dance floor, magenta and cyan, illegible type blocks. Poster composition fills the whole frame. Any lettering is illegible abstract pseudo-lettering only. No text, no readable words, no logos, no watermark.",
+  "ok": true,
+  "note": "first 8 cutouts (066,070,073,096,097,101,121,124) used the original longer chroma-key suffix; later prompts used tightened/shortened suffix; register E prompts were revised after the art-direction update; plan prompts for later ones are the longer pre-shortening text"
+ },
+ {
+  "id": 25,
+  "file": "poster_25.jpg",
+  "title": "FLAMINGO INSURANCE",
+  "aspect": "3:4",
+  "prompt": "A full-bleed early-90s airbrushed advertisement poster, glossy and high-contrast, readable at a glance. Two flamingos shaking wings in front of a pastel art-deco hotel at dusk with a protective glass umbrella, photographic pinks, illegible lettering. Poster composition fills the whole frame. Any lettering is illegible abstract pseudo-lettering only. No text, no readable words, no logos, no watermark.",
+  "ok": true,
+  "note": "first 8 cutouts (066,070,073,096,097,101,121,124) used the original longer chroma-key suffix; later prompts used tightened/shortened suffix; register E prompts were revised after the art-direction update; plan prompts for later ones are the longer pre-shortening text"
+ },
+ {
+  "id": 26,
+  "file": "poster_26.jpg",
+  "title": "BATH TIME FOR THE PLANET",
+  "aspect": "3:4",
+  "prompt": "A full-bleed early-90s airbrushed advertisement poster, glossy and high-contrast, readable at a glance. A giant ringed planet sitting in a claw-foot bathtub with bubbles, airbrushed cosmic nature fantasy, bold illegible lettering. Poster composition fills the whole frame. Any lettering is illegible abstract pseudo-lettering only. No text, no readable words, no logos, no watermark.",
+  "ok": true,
+  "note": "first 8 cutouts (066,070,073,096,097,101,121,124) used the original longer chroma-key suffix; later prompts used tightened/shortened suffix; register E prompts were revised after the art-direction update; plan prompts for later ones are the longer pre-shortening text"
+ },
+ {
+  "id": 27,
+  "file": "poster_27.jpg",
+  "title": "PIANO LESSONS FOR TEETH",
+  "aspect": "3:4",
+  "prompt": "A full-bleed early-90s airbrushed advertisement poster, glossy and high-contrast, readable at a glance. A baby grand piano with a row of molar teeth sitting at the keys, checkerboard floor running to horizon, early-90s CGI, illegible lettering. Poster composition fills the whole frame. Any lettering is illegible abstract pseudo-lettering only. No text, no readable words, no logos, no watermark.",
+  "ok": true,
+  "note": "first 8 cutouts (066,070,073,096,097,101,121,124) used the original longer chroma-key suffix; later prompts used tightened/shortened suffix; register E prompts were revised after the art-direction update; plan prompts for later ones are the longer pre-shortening text"
+ },
+ {
+  "id": 28,
+  "file": "poster_28.jpg",
+  "title": "BUY ONE ECHO, GET ONE FREE",
+  "aspect": "3:4",
+  "prompt": "A full-bleed early-90s airbrushed advertisement poster, high-contrast, readable at a glance. A snarling gorilla holding a ringing telephone to its ear while roaring at the viewer, two identical coloured echo outlines rippling behind it, orange and violet gradient, illegible lettering. Register E: extreme airbrushed animal mayhem, hyper-detailed 90s airbrush, violent fisheye foreshortening, grotesque expressions, obsessive claws and teeth. No sports motifs. Poster fills the whole frame. Any lettering is illegible abstract pseudo-lettering only. No text, no readable words, no logos, no watermark.",
+  "ok": true,
+  "note": "first 8 cutouts (066,070,073,096,097,101,121,124) used the original longer chroma-key suffix; later prompts used tightened/shortened suffix; register E prompts were revised after the art-direction update; plan prompts for later ones are the longer pre-shortening text"
+ },
+ {
+  "id": 29,
+  "file": "poster_29.jpg",
+  "title": "CLOUDS: PRE-OWNED, ONE CAREFUL OWNER",
+  "aspect": "3:4",
+  "prompt": "A full-bleed early-90s airbrushed advertisement poster, glossy and high-contrast, readable at a glance. A used-car-lot style scene where fluffy sunset clouds are parked in rows on a neon-lit lot, price-tag shapes with illegible scribbles, photographic dusk. Poster composition fills the whole frame. Any lettering is illegible abstract pseudo-lettering only. No text, no readable words, no logos, no watermark.",
+  "ok": true,
+  "note": "first 8 cutouts (066,070,073,096,097,101,121,124) used the original longer chroma-key suffix; later prompts used tightened/shortened suffix; register E prompts were revised after the art-direction update; plan prompts for later ones are the longer pre-shortening text"
+ },
+ {
+  "id": 30,
+  "file": "poster_30.jpg",
+  "title": "KEEP YOUR EYE ON YOUR EYE",
+  "aspect": "3:4",
+  "prompt": "A full-bleed early-90s airbrushed advertisement poster, high-contrast, readable at a glance. A great white shark leaping out of a glowing swimming pool at dusk straight at the viewer, an eyeball in a glass ball between its jaws, black palm silhouettes behind, illegible lettering. Register E: extreme airbrushed animal mayhem, hyper-detailed 90s airbrush, violent fisheye foreshortening, grotesque expressions, obsessive claws and teeth. No sports motifs. Poster fills the whole frame. Any lettering is illegible abstract pseudo-lettering only. No text, no readable words, no logos, no watermark.",
+  "ok": true,
+  "note": "first 8 cutouts (066,070,073,096,097,101,121,124) used the original longer chroma-key suffix; later prompts used tightened/shortened suffix; register E prompts were revised after the art-direction update; plan prompts for later ones are the longer pre-shortening text"
+ }
+]

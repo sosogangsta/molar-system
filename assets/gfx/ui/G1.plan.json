@@ -1,0 +1,142 @@
+[
+ {
+  "file": "ui_01.jpg",
+  "title": "Ceiling Fan Blue Stars",
+  "prompt": "Photoreal bedroom ceiling seen from the pillow at 3 a.m., looking straight up: a ceiling fan with four paddles, glow-in-the-dark star stickers in pale green, and blue venetian-blind stripes of moonlight; one small wrong thing: one star sticker is a tiny eye. Dim blue and magenta light, realistic photographic grain, quiet and uncanny. No text, no letters, no numerals, no logo, no watermark.",
+  "aspect": "16:9",
+  "kind": "ceiling"
+ },
+ {
+  "file": "ui_02.jpg",
+  "title": "Ceiling Magenta Stripes",
+  "prompt": "Photoreal bedroom ceiling seen from the pillow at 3 a.m., looking straight up: a flat white ceiling with magenta neon venetian-blind stripes crossing it, a dark ceiling fan, a scatter of glowing star stickers; one small wrong thing: a single tooth-shaped stain. Dim blue and magenta light, realistic photographic grain, quiet and uncanny. No text, no letters, no numerals, no logo, no watermark.",
+  "aspect": "16:9",
+  "kind": "ceiling"
+ },
+ {
+  "file": "ui_03.jpg",
+  "title": "Ceiling Sunset Blinds",
+  "prompt": "Photoreal bedroom ceiling seen from the pillow at 3 a.m., looking straight up: a textured ceiling with warm orange and violet sunset stripes through blinds, a ceiling fan with a pull chain, a few glow stars; one small wrong thing: the fan has one extra blade. Dim blue and magenta light, realistic photographic grain, quiet and uncanny. No text, no letters, no numerals, no logo, no watermark.",
+  "aspect": "16:9",
+  "kind": "ceiling"
+ },
+ {
+  "file": "ui_04.jpg",
+  "title": "Ceiling Smoke Detector",
+  "prompt": "Photoreal bedroom ceiling seen from the pillow at 3 a.m., looking straight up: a ceiling with a dim blue cast, a ceiling fan, constellations of star stickers, and a smoke detector whose tiny light is magenta; one small wrong thing: a faint handprint on the ceiling. Dim blue and magenta light, realistic photographic grain, quiet and uncanny. No text, no letters, no numerals, no logo, no watermark.",
+  "aspect": "16:9",
+  "kind": "ceiling"
+ },
+ {
+  "file": "ui_05.jpg",
+  "title": "Ceiling Crack Pink",
+  "prompt": "Photoreal bedroom ceiling seen from the pillow at 3 a.m., looking straight up: a popcorn-textured ceiling in dim blue and pink light, a still ceiling fan, glowing star stickers and neon stripes; one small wrong thing: a hairline crack shaped like a smile. Dim blue and magenta light, realistic photographic grain, quiet and uncanny. No text, no letters, no numerals, no logo, no watermark.",
+  "aspect": "16:9",
+  "kind": "ceiling"
+ },
+ {
+  "file": "ui_06.jpg",
+  "title": "Ceiling Light Pull Cord",
+  "prompt": "Photoreal bedroom ceiling seen from the pillow at 3 a.m., looking straight up: a ceiling seen from a pillow at night in dim indigo, a ceiling fan with a dangling pull cord, green star stickers, thin neon blinds stripes; one small wrong thing: a second moon sticker much larger than the others. Dim blue and magenta light, realistic photographic grain, quiet and uncanny. No text, no letters, no numerals, no logo, no watermark.",
+  "aspect": "16:9",
+  "kind": "ceiling"
+ },
+ {
+  "file": "ui_07.jpg",
+  "title": "Blue Lined Paper",
+  "prompt": "A flat top-down scan of a blank sheet of light blue-lined notebook paper with a pink margin line and three punched holes down the left, from a 90s school binder, evenly lit, no shadows, nothing written or drawn on it, paper fibre texture, slight age. No text, no letters, no numerals, no logo, no watermark.",
+  "aspect": "1:1",
+  "kind": "paper"
+ },
+ {
+  "file": "ui_08.jpg",
+  "title": "Graph Paper Teal",
+  "prompt": "A flat top-down scan, the paper filling the entire frame edge to edge with no desk, no border and no background visible, of a blank sheet of teal graph paper with a fine square grid and three punched holes on the left, from a 90s school binder, evenly lit, no shadows, nothing written or drawn on it, paper fibre texture, slight age. No text, no letters, no numerals, no logo, no watermark.",
+  "aspect": "1:1",
+  "kind": "paper"
+ },
+ {
+  "file": "ui_09.jpg",
+  "title": "Wide Ruled Cream",
+  "prompt": "A flat top-down scan, the paper filling the entire frame edge to edge with no desk, no border and no background visible, of a blank sheet of slightly cream wide-ruled paper with a red margin line and three punched holes, from a 90s school binder, evenly lit, no shadows, nothing written or drawn on it, paper fibre texture, slight age. No text, no letters, no numerals, no logo, no watermark.",
+  "aspect": "1:1",
+  "kind": "paper"
+ },
+ {
+  "file": "ui_10.jpg",
+  "title": "Pocket Folder Purple",
+  "prompt": "A flat top-down scan, the paper filling the entire frame edge to edge with no desk, no border and no background visible, of the blank inside of a glossy purple pocket folder, with the two empty pockets and a faint crease down the centre, from a 90s school binder, evenly lit, no shadows, nothing written or drawn on it, paper fibre texture, slight age. No text, no letters, no numerals, no logo, no watermark.",
+  "aspect": "1:1",
+  "kind": "paper"
+ },
+ {
+  "file": "ui_11.jpg",
+  "title": "Graph Paper Pink",
+  "prompt": "A flat top-down scan, the paper filling the entire frame edge to edge with no desk, no border and no background visible, of a blank sheet of pale pink graph paper with grid lines in magenta and three punched holes on the left, from a 90s school binder, evenly lit, no shadows, nothing written or drawn on it, paper fibre texture, slight age. No text, no letters, no numerals, no logo, no watermark.",
+  "aspect": "1:1",
+  "kind": "paper"
+ },
+ {
+  "file": "ui_12.jpg",
+  "title": "Pocket Folder Teal",
+  "prompt": "A flat top-down scan, the paper filling the entire frame edge to edge with no desk, no border and no background visible, of the blank inside of a matte teal pocket folder with a centre crease and two empty pockets, subtle paper grain, from a 90s school binder, evenly lit, no shadows, nothing written or drawn on it, paper fibre texture, slight age. No text, no letters, no numerals, no logo, no watermark.",
+  "aspect": "1:1",
+  "kind": "paper"
+ },
+ {
+  "file": "ui_13.jpg",
+  "title": "Cover Chrome Grid",
+  "prompt": "A flat front-on 90s school binder cover design filling the entire frame edge to edge: Register B: abstract early-90s raytraced designer art of glossy chrome spheres and a cube floating over a black neon laser grid with a magenta and cyan horizon glow. Portrait composition, no border, no binder rings, no lettering. No text, no letters, no logo, no watermark.",
+  "aspect": "3:4",
+  "kind": "cover"
+ },
+ {
+  "file": "ui_14.jpg",
+  "title": "Cover Palm Sunset",
+  "prompt": "A flat front-on 90s school binder cover design filling the entire frame edge to edge: Register D: a photographic binder cover of black palm-tree silhouettes against a violet, magenta and molten orange sunset sky, with a low glowing sun. Portrait composition, no border, no binder rings, no lettering. No text, no letters, no logo, no watermark.",
+  "aspect": "3:4",
+  "kind": "cover"
+ },
+ {
+  "file": "ui_15.jpg",
+  "title": "Cover Striped Cones",
+  "prompt": "A flat front-on 90s school binder cover design filling the entire frame edge to edge: Register B: black-and-white striped cones speared by thin coloured rods floating over an orange-to-blue gradient, with a lens flare and mirror highlights. Portrait composition, no border, no binder rings, no lettering. No text, no letters, no logo, no watermark.",
+  "aspect": "3:4",
+  "kind": "cover"
+ },
+ {
+  "file": "ui_16.jpg",
+  "title": "Cover Checkerboard Moon",
+  "prompt": "A flat front-on 90s school binder cover design filling the entire frame edge to edge: Register B: a checkerboard plane running to the horizon under a purple cloud sky with a huge glossy marbled moon and floating chrome pyramids. Portrait composition, no border, no binder rings, no lettering. No text, no letters, no logo, no watermark.",
+  "aspect": "3:4",
+  "kind": "cover"
+ },
+ {
+  "file": "ui_17.jpg",
+  "title": "Backdrop Palm Moon",
+  "prompt": "Wide title-screen art, 90s binder style, airbrushed and raytraced: a tiny marbled planet in the middle with black palm-tree silhouettes on it, under a huge pale hungry moon with a faint wide-open mouth-like crater pattern, a violet and orange sunset sky, a neon magenta laser grid on the ground plane below. Darker towards all the edges with a calm clear centre. No text, no letters, no logo, no watermark.",
+  "aspect": "16:9",
+  "kind": "backdrop"
+ },
+ {
+  "file": "ui_18.jpg",
+  "title": "Backdrop Teal Moon",
+  "prompt": "Wide title-screen art, 90s binder style, airbrushed and raytraced: a tiny blue-and-pink marbled planet with palm silhouettes beneath an enormous cratered moon, cyan and magenta neon laser grid below, a purple dusk gradient sky with stars. Darker towards all the edges with a calm clear centre. No text, no letters, no logo, no watermark.",
+  "aspect": "16:9",
+  "kind": "backdrop"
+ },
+ {
+  "file": "ui_19.jpg",
+  "title": "Backdrop Alligator Moon",
+  "prompt": "Wide title-screen art, 90s binder style, airbrushed and raytraced, with a touch of register E: a small marbled planet with black palm-tree silhouettes beneath a huge hungry moon, a violet and orange sunset and a neon laser grid below, while a hyper-detailed bug-eyed airbrushed alligator head bursts in from the far left edge with teeth and scales, small and dark, leaving the centre empty. Darker towards all the edges with a calm clear centre. No text, no letters, no logo, no watermark.",
+  "aspect": "16:9",
+  "kind": "backdrop"
+ },
+ {
+  "file": "ui_20.jpg",
+  "title": "Backdrop Shark Moon",
+  "prompt": "Wide title-screen art, 90s binder style, airbrushed and raytraced, with a touch of register E: a tiny blue marbled planet with palm silhouettes under an enormous glowing moon, magenta neon laser grid and a purple dusk, with a hyper-detailed airbrushed shark fin and ferocious grin rising from the dark far right edge, small, leaving the centre calm. Darker towards all the edges with a calm clear centre. No text, no letters, no logo, no watermark.",
+  "aspect": "16:9",
+  "kind": "backdrop"
+ }
+]

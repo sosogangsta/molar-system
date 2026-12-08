@@ -1055,7 +1055,7 @@ function startGame() {
   $('title').classList.add('hidden'); $('over').classList.add('hidden'); undressOver();
   elAnn.innerHTML = ''; elPops.innerHTML = '';
   announce((pages && pages.title()) || 'FALL ASLEEP', 'FALL ASLEEP · ROLL DOWNHILL · THE MOON IS AT THE BOTTOM');
-  fever.showArt('jar', 'YOU ARE', 'AN EYE IN A JAR');
+  fever.showArt('jar', 'YOU ARE', 'AN EYE SUSPENDED IN YOUR OWN TEARS');
   sfx('start');
 }
 function die() {

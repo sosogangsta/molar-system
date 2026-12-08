@@ -1,6 +1,6 @@
 # MOLAR SYSTEM — credits
 
-A fever-dream marble run for the browser. You are an eye in a glass jar, rolling downhill through a dream that
+A fever-dream marble run for the browser. You are an eye suspended in a glass ball of your own tears, rolling downhill through a dream that
 is built like a pinball table and a chain-reaction contraption: wire ramps and loops, steel chutes, glass pipes,
 a cannon, a crane, a lift wheel, rafts, see-saws, trapdoors, pop bumpers, slingshots, drop targets, spinners,
 flippers, a plunger lane, and machines where a button sets off a boot, which sets off everything else.

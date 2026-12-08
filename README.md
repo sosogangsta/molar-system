@@ -1,8 +1,8 @@
 # MOLAR SYSTEM
 
-**You are an eye in a jar. You are asleep. You owe the moon teeth.**
+**You are an eye suspended in a glass ball of your own tears. You are asleep. You owe the moon teeth.**
 
-Nobody remembers agreeing to this. The jar rolls downhill. The hill is a pinball table that somebody left out in
+Nobody remembers agreeing to this. The ball rolls downhill. You stay the right way up, more or less, and watch. The hill is a pinball table that somebody left out in
 the sun in 1994. There is a dolphin. There is always a dolphin. The floor is breathing and you have been asked,
 politely, not to mention it.
 

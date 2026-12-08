@@ -34,7 +34,7 @@ export const TALK = {
     'eyes cannot whistle. try.',
     'blink once. oh. right.',
     'wettest thing for miles.',
-    'the jar is not insured.',
+    'the glass is not insured.',
     'you miss having a face.',
     'somewhere, your socket waits.',
     'staring is your whole job.',
@@ -75,7 +75,7 @@ export const TALK = {
     'the road did not notice.',
   ],
   hit: [
-    'the jar is keeping score.',
+    'the glass is keeping score.',
     'that woke the neighbours.',
     'nothing to flinch with.',
     'it hurts in a circle.',

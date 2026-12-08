@@ -312,7 +312,7 @@ export function createFever(ctx) {
 
   register('shrink', { title: 'YOU ARE THE SIZE OF A PEA', sub: '', min: 37.3, dur: [10, 13], group: 'size', update() { F.size = 0.55; F.cam = CAMS.small; } });
   register('grow', { title: 'YOU ARE TOO BIG FOR THIS DREAM', sub: 'BOWL THEM OVER', min: 37.6, dur: [9, 12], group: 'size', update() { F.size = 1.7; F.cam = CAMS.big; } });
-  register('spill', { title: 'THE JAR HAS GONE MISSING', sub: 'YOU ARE JUST AN EYE NOW', min: 38.3, dur: [9, 12], group: 'size', start() { shatter(); }, update() { F.naked = true; F.fragile = 1.6; } });
+  register('spill', { title: 'THE GLASS HAS GONE MISSING', sub: 'YOU ARE JUST AN EYE NOW', min: 38.3, dur: [9, 12], group: 'size', start() { shatter(); }, update() { F.naked = true; F.fragile = 1.6; } });
 
   register('stampede', {
     title: (s) => 'EVERY ' + s.d.kind.title + ' IS LATE FOR SOMETHING', sub: 'THEY ARE COMING DOWN BEHIND YOU', min: 37.5, dur: [11, 14], group: 'chase',
